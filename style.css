@@ -388,3 +388,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 95; pointer-event
   *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
   .servicos-trilho { animation: none; flex-wrap: wrap; width: auto; }
 }
+/* canal do YouTube na home: fundo de parede na largura toda, conteúdo alinhado com Trabalhos e Instagram */
+.canal > * { width: min(100%, 1200px); margin-inline: auto; }
+.canal .mais { margin-top: 30px; }
+.insta { padding-bottom: clamp(40px, 5vw, 64px); }
