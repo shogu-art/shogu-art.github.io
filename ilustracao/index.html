@@ -14,9 +14,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=11">
-<script>(function(d){var calmo=matchMedia("(prefers-reduced-motion: reduce)").matches;if(!calmo)d.classList.add("js");if(!sessionStorage.getItem("shogu-intro")&&!calmo)d.classList.add("com-intro");})(document.documentElement);</script>
-<script src="/app.js?v=11" defer></script>
+<link rel="stylesheet" href="/style.css?v=12">
+<script>(function(d){var calmo=matchMedia("(prefers-reduced-motion: reduce)").matches;if(!calmo)d.classList.add("js");if(!sessionStorage.getItem("shogu-intro")&&!calmo)d.classList.add("com-intro");else if(sessionStorage.getItem("shogu-troca")&&!calmo)d.classList.add("com-troca");})(document.documentElement);</script>
+<script src="/app.js?v=12" defer></script>
 </head>
 <body data-pagina="ilustracao">
 <div class="intro" aria-hidden="true">
@@ -26,6 +26,8 @@
   </video>
   <button class="intro-pular" tabindex="-1">Pular</button>
 </div>
+<div class="troca" aria-hidden="true"><span class="troca-frase"></span></div>
+<script>(function(f){if(f){document.querySelector(".troca-frase").textContent=f;sessionStorage.removeItem("shogu-troca");}})(sessionStorage.getItem("shogu-troca"));</script>
 <header class="topo">
   <a href="/" class="topo-logo" aria-label="Início"><img src="/assets/img/hello-shogu.png" alt="Hello my name is Shogu"></a>
   <span class="relogio" aria-hidden="true">São Paulo · <span data-relogio>--:--</span></span>
@@ -34,9 +36,10 @@
   <nav id="menu"><a href="/works/">Works</a><a href="/design/">Design</a><a href="/ilustracao/" aria-current=page>Ilustração</a><a href="/shop/">Shop</a><a href="/sobre/">Sobre</a><a href="#contato" class="topo-cta">Contato</a></nav>
 </header>
 <main>
-<section class="secao">
-    <div class="secao-cabeca"><h1 class="faixa">Ilustração</h1><p class="secao-nota">Clique numa arte para ver os detalhes.</p></div>
-    <div class="galeria"><a class="peca" href="/ilustracao/beautiful-nature/" style="--i:0"><img loading="lazy" src="/assets/img/ilustracoes/beautiful-nature.jpg" alt="Beautiful Nature"><span>Beautiful Nature</span></a><a class="peca" href="/ilustracao/brasilidades/" style="--i:1"><img loading="lazy" src="/assets/img/ilustracoes/brasilidades.jpg" alt="Brasilidades"><span>Brasilidades</span></a><a class="peca" href="/ilustracao/cyborg-samurai/" style="--i:2"><img loading="lazy" src="/assets/img/ilustracoes/cyborg-samurai.jpg" alt="Cyborg Samurai"><span>Cyborg Samurai</span></a><a class="peca" href="/ilustracao/kois/" style="--i:3"><img loading="lazy" src="/assets/img/ilustracoes/kois.jpg" alt="Kois"><span>Kois</span></a><a class="peca" href="/ilustracao/isso-nao-e-uma-obra-de-arte/" style="--i:4"><img loading="lazy" src="/assets/img/ilustracoes/isso-nao-e-uma-obra-de-arte.jpg" alt="Isso não é uma obra de arte"><span>Isso não é uma obra de arte</span></a><a class="peca" href="/ilustracao/e-isso-podcast/" style="--i:5"><img loading="lazy" src="/assets/img/ilustracoes/e-isso-podcast.jpg" alt="É isso Podcast"><span>É isso Podcast</span></a><a class="peca" href="/ilustracao/drunk-dog/" style="--i:6"><img loading="lazy" src="/assets/img/ilustracoes/drunk-dog.jpg" alt="Drunk Dog"><span>Drunk Dog</span></a><a class="peca" href="/ilustracao/fanart/" style="--i:7"><img loading="lazy" src="/assets/img/ilustracoes/fanart.jpg" alt="Fanart"><span>Fanart</span></a><a class="peca" href="/ilustracao/n-hype/" style="--i:8"><img loading="lazy" src="/assets/img/ilustracoes/hype.jpg" alt="N**** Hype"><span>N**** Hype</span></a></div>
+<section class="secao lista-secao">
+    <div class="lista-cabeca"><h1 class="faixa">Ilustração</h1>
+      <p class="secao-nota">Passe o mouse num nome para ver a arte; clique para os detalhes.</p></div>
+    <div class="lista-fundo" aria-hidden="true"></div><ol class="lista-trabalhos" data-grade><li style="--i:0"><a class="trabalho" href="/ilustracao/beautiful-nature/" data-fundo="/assets/img/ilustracoes/beautiful-nature.jpg"><img class="trabalho-mini" loading="lazy" src="/assets/img/ilustracoes/beautiful-nature.jpg" alt=""><span class="trabalho-texto"><span class="trabalho-nome">Beautiful Nature<sup>01</sup></span></span></a></li><li style="--i:1"><a class="trabalho" href="/ilustracao/brasilidades/" data-fundo="/assets/img/ilustracoes/brasilidades.jpg"><img class="trabalho-mini" loading="lazy" src="/assets/img/ilustracoes/brasilidades.jpg" alt=""><span class="trabalho-texto"><span class="trabalho-nome">Brasilidades<sup>02</sup></span></span></a></li><li style="--i:2"><a class="trabalho" href="/ilustracao/cyborg-samurai/" data-fundo="/assets/img/ilustracoes/cyborg-samurai.jpg"><img class="trabalho-mini" loading="lazy" src="/assets/img/ilustracoes/cyborg-samurai.jpg" alt=""><span class="trabalho-texto"><span class="trabalho-nome">Cyborg Samurai<sup>03</sup></span></span></a></li><li style="--i:3"><a class="trabalho" href="/ilustracao/kois/" data-fundo="/assets/img/ilustracoes/kois.jpg"><img class="trabalho-mini" loading="lazy" src="/assets/img/ilustracoes/kois.jpg" alt=""><span class="trabalho-texto"><span class="trabalho-nome">Kois<sup>04</sup></span></span></a></li><li style="--i:4"><a class="trabalho" href="/ilustracao/isso-nao-e-uma-obra-de-arte/" data-fundo="/assets/img/ilustracoes/isso-nao-e-uma-obra-de-arte.jpg"><img class="trabalho-mini" loading="lazy" src="/assets/img/ilustracoes/isso-nao-e-uma-obra-de-arte.jpg" alt=""><span class="trabalho-texto"><span class="trabalho-nome">Isso não é uma obra de arte<sup>05</sup></span></span></a></li><li style="--i:5"><a class="trabalho" href="/ilustracao/e-isso-podcast/" data-fundo="/assets/img/ilustracoes/e-isso-podcast.jpg"><img class="trabalho-mini" loading="lazy" src="/assets/img/ilustracoes/e-isso-podcast.jpg" alt=""><span class="trabalho-texto"><span class="trabalho-nome">É isso Podcast<sup>06</sup></span></span></a></li><li style="--i:6"><a class="trabalho" href="/ilustracao/drunk-dog/" data-fundo="/assets/img/ilustracoes/drunk-dog.jpg"><img class="trabalho-mini" loading="lazy" src="/assets/img/ilustracoes/drunk-dog.jpg" alt=""><span class="trabalho-texto"><span class="trabalho-nome">Drunk Dog<sup>07</sup></span></span></a></li><li style="--i:7"><a class="trabalho" href="/ilustracao/fanart/" data-fundo="/assets/img/ilustracoes/fanart.jpg"><img class="trabalho-mini" loading="lazy" src="/assets/img/ilustracoes/fanart.jpg" alt=""><span class="trabalho-texto"><span class="trabalho-nome">Fanart<sup>08</sup></span></span></a></li><li style="--i:8"><a class="trabalho" href="/ilustracao/n-hype/" data-fundo="/assets/img/ilustracoes/hype.jpg"><img class="trabalho-mini" loading="lazy" src="/assets/img/ilustracoes/hype.jpg" alt=""><span class="trabalho-texto"><span class="trabalho-nome">N**** Hype<sup>09</sup></span></span></a></li></ol>
   </section>
 <section id="contato" class="contato">
   <div class="contato-texto">

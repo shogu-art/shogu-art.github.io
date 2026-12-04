@@ -2,6 +2,7 @@
 (() => {
   const raiz = document.documentElement;
   const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const EN = raiz.lang === "en";
 
   // ---------- abertura com a animação do logo (1ª visita da sessão) ----------
   const intro = document.querySelector(".intro");
@@ -44,7 +45,7 @@
   hora(); setInterval(hora, 20000);
 
   // ---------- entradas ao rolar (subir e aparecer, em cascata) ----------
-  const alvos = document.querySelectorAll(".peca, .cartao, .mosaico-item, .video, .arte-extra, .secao-cabeca, .shop-bloco, .redes li, .sobre > div, .contato .form");
+  const alvos = document.querySelectorAll(".lista-trabalhos li, .mosaico-item, .video, .arte-extra, .secao-cabeca, .shop-bloco, .redes li, .sobre > div, .contato .form");
   if (!calmo && "IntersectionObserver" in window) {
     raiz.classList.add("js");
     const obs = new IntersectionObserver(itens => itens.forEach(it => {
@@ -63,13 +64,64 @@
     img.complete ? setTimeout(ok, 30) : img.addEventListener("load", ok);
   });
 
+  // ---------- troca de página: tela vermelha com uma frase curta ----------
+  // No clique num link interno a tela sobe cobrindo tudo e guarda a frase; a página nova mostra a mesma frase e tira a tela.
+  const troca = document.querySelector(".troca");
+  const FRASES = EN
+    ? ["One more line.", "Paint on the wall.", "Hold the spray.", "Pencil in hand.", "Turning the page.", "Just one more sketch."]
+    : ["Mais um traço.", "Tinta na parede.", "Segura o spray.", "Lápis na mão.", "Virando a página.", "Só mais um rabisco."];
+  if (raiz.classList.contains("com-troca")) setTimeout(() => raiz.classList.remove("com-troca"), 1000);
+  if (troca && !calmo) {
+    document.addEventListener("click", ev => {
+      const a = ev.target.closest("a[href]");
+      if (!a || ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+      if ((a.target && a.target !== "_self") || a.hasAttribute("download")) return;
+      const url = new URL(a.href, location.href);
+      if (url.origin !== location.origin || !/^https?:$/.test(url.protocol)) return;
+      if (url.pathname === location.pathname && url.search === location.search) return;   // âncora na mesma página
+      ev.preventDefault();
+      const ultima = sessionStorage.getItem("shogu-ultima");
+      const opcoes = FRASES.filter(f => f !== ultima);
+      const frase = opcoes[Math.floor(Math.random() * opcoes.length)];
+      sessionStorage.setItem("shogu-troca", frase);
+      sessionStorage.setItem("shogu-ultima", frase);
+      troca.querySelector(".troca-frase").textContent = frase;
+      troca.classList.add("cobre");
+      setTimeout(() => { location.href = url.href; }, 420);
+    });
+    // voltar pelo navegador pode reabrir a página como estava: tira a tela
+    addEventListener("pageshow", ev => { if (ev.persisted) { troca.classList.remove("cobre"); raiz.classList.remove("com-troca"); } });
+  }
+
+  // ---------- listas de trabalhos: no hover a arte aparece em tela cheia atrás ----------
+  const fundo = document.querySelector(".lista-fundo");
+  if (fundo && matchMedia("(hover: hover) and (min-width: 861px)").matches) {
+    const camadas = new Map();
+    let atual = null;
+    const mostra = link => {
+      const src = link.dataset.fundo;
+      let img = camadas.get(src);
+      if (!img) { img = new Image(); img.alt = ""; img.decoding = "async"; img.src = src; fundo.append(img); camadas.set(src, img); void img.offsetWidth; }
+      if (atual && atual !== img) atual.classList.remove("ativa");
+      img.classList.add("ativa"); atual = img;
+      fundo.classList.add("ligado");
+    };
+    const esconde = () => { fundo.classList.remove("ligado"); if (atual) atual.classList.remove("ativa"); atual = null; };
+    document.querySelectorAll(".trabalho[data-fundo]").forEach(l => {
+      l.addEventListener("pointerenter", () => mostra(l));
+      l.addEventListener("focus", () => mostra(l));
+      l.addEventListener("blur", esconde);
+    });
+    document.querySelector(".lista-trabalhos").addEventListener("pointerleave", esconde);
+  }
+
   // ---------- filtros da página Design ----------
   const grade = document.querySelector("[data-grade]");
   document.querySelectorAll(".filtro").forEach(b => b.addEventListener("click", () => {
     document.querySelectorAll(".filtro").forEach(x => x.classList.toggle("ativo", x === b));
     const f = b.dataset.f;
     let n = 0;
-    grade.querySelectorAll(".cartao").forEach(c => {
+    grade.querySelectorAll("[data-c]").forEach(c => {
       const mostra = f === "tudo" || c.dataset.c.split(" ").includes(f);
       c.hidden = !mostra;
       c.classList.remove("filtrando");
@@ -106,7 +158,6 @@
 
   // ---------- formulários: enviam direto para o e-mail (FormSubmit, grátis) ----------
   const DESTINO = "https://formsubmit.co/ajax/gupose@gmail.com";
-  const EN = raiz.lang === "en";
   const MSG = EN
     ? { campos: "Please check the highlighted fields.", enviando: "Sending…", ok: "Message sent! I’ll reply to your email.", spam: "Message sent!",
         erro: 'Couldn’t send it right now. Email me at <a href="mailto:gupose@gmail.com">gupose@gmail.com</a>.' }
