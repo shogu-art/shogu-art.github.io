@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop · Gustavo “Shogu” Albanese</title>
+<meta name="description" content="Store and art commissions by Gustavo “Shogu” Albanese.">
+<meta property="og:title" content="Shop · Gustavo “Shogu” Albanese">
+<meta property="og:description" content="Store and art commissions by Gustavo “Shogu” Albanese.">
+<meta property="og:image" content="https://shogu-art.github.io/assets/img/ilustracoes/kois.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://shogu-art.github.io/shop/">
+<link rel="alternate" hreflang="en" href="https://shogu-art.github.io/en/shop/">
+<link rel="icon" href="/assets/img/hello-shogu.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=9">
+<script>(function(d){var calmo=matchMedia("(prefers-reduced-motion: reduce)").matches;if(!calmo)d.classList.add("js");if(!sessionStorage.getItem("shogu-intro")&&!calmo)d.classList.add("com-intro");})(document.documentElement);</script>
+<script src="/app.js?v=9" defer></script>
+</head>
+<body data-pagina="shop">
+<div class="intro" aria-hidden="true">
+  <video muted playsinline preload="auto" poster="/assets/video/logo-intro-final.jpg">
+    <source src="/assets/video/logo-intro.webm" type="video/webm">
+    <source src="/assets/video/logo-intro.mp4" type="video/mp4">
+  </video>
+  <button class="intro-pular" tabindex="-1">Skip</button>
+</div>
+<header class="topo">
+  <a href="/en/" class="topo-logo" aria-label="Home"><img src="/assets/img/hello-shogu.png" alt="Hello my name is Shogu"></a>
+  <span class="relogio" aria-hidden="true">São Paulo · <span data-relogio>--:--</span></span>
+  <div class="idioma" role="group" aria-label="Language"><a href="/shop/" lang="pt-BR" hreflang="pt-BR">PT</a><a href="/en/shop/" lang="en" hreflang="en" aria-current=true>EN</a></div>
+  <button class="menu-botao" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span><span></span></button>
+  <nav id="menu"><a href="/en/works/">Works</a><a href="/en/design/">Design</a><a href="/en/ilustracao/">Illustration</a><a href="/en/shop/" aria-current=page>Shop</a><a href="/en/sobre/">About</a><a href="#contato" class="topo-cta">Contact</a></nav>
+</header>
+<main>
+<section class="secao secao-curta"><h1 class="faixa">Shop</h1>
+    <p class="secao-nota">Prints, products and art commissions.</p></section>
+  <section class="secao shop">
+    <div class="shop-bloco shop-loja">
+      <h2 class="sub-titulo">Store</h2>
+      <p>Prints and products with my art are coming soon. Saw a piece you want to buy now? Reach out through the contact form.</p>
+      <a class="botao botao-linha" href="/en/ilustracao/">See the illustrations</a>
+    </div>
+    <div class="shop-bloco shop-comissao">
+      <h2 class="sub-titulo">Commission an artwork</h2>
+      <p>Tell me what you need and I’ll reply with a timeline and a quote.</p>
+      <form class="form" data-form data-assunto="Commission request from the website" novalidate>
+    <label class="campo" for="comissao-nome"><span>Your name</span><input id="comissao-nome" name="nome" type="text" required></label><label class="campo" for="comissao-email"><span>Your email</span><input id="comissao-email" name="email" type="email" required></label><label class="campo" for="comissao-tipo"><span>Type of art</span><select id="comissao-tipo" name="tipo" required><option value="">Choose</option><option>Illustration</option><option>Character</option><option>Cover (book, album, event)</option><option>Visual identity</option><option>Other</option></select></label><label class="campo" for="comissao-uso"><span>Use</span><select id="comissao-uso" name="uso" required><option value="">Choose</option><option>Personal</option><option>Commercial</option></select></label><label class="campo" for="comissao-prazo"><span>Desired deadline</span><input id="comissao-prazo" name="prazo" type="text"></label><label class="campo" for="comissao-descricao"><span>Describe the idea (and add reference links, if you have any)</span><textarea id="comissao-descricao" name="descricao" rows="5" required></textarea></label>
+    <input type="text" name="_honey" class="pote" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="botao" type="submit"><span class="botao-texto">Send request</span></button>
+    <p class="form-status" role="status" aria-live="polite"></p>
+  </form>
+    </div>
+  </section>
+<section id="contato" class="contato">
+  <div class="contato-texto">
+    <h2 class="contato-titulo">Let’s make <span class="amarelo">something?</span></h2>
+    <p>Want to chat, ask for a quote, commission an illustration or just grab a drink somewhere? Send a message here and it lands straight in my inbox.</p>
+    <ul class="redes"><li><a href="mailto:gupose@gmail.com"><small>Email</small>gupose@gmail.com</a></li><li><a href="https://www.linkedin.com/in/gustavo-albanese-798ab01b7/" target=_blank rel=noopener><small>LinkedIn</small>Gustavo Albanese</a></li><li><a href="https://www.instagram.com/shogubr_art/" target=_blank rel=noopener><small>Instagram</small>@shogubr_art</a></li><li><a href="https://www.behance.net/gustavoalbanese" target=_blank rel=noopener><small>Behance</small>gustavoalbanese</a></li><li><a href="https://www.youtube.com/@Shogu_art" target=_blank rel=noopener><small>YouTube</small>@Shogu_art</a></li></ul>
+  </div>
+  <form class="form" data-form data-assunto="Message from the website" novalidate>
+    <label class="campo" for="contato-nome"><span>Your name</span><input id="contato-nome" name="nome" type="text" required></label><label class="campo" for="contato-email"><span>Your email</span><input id="contato-email" name="email" type="email" required></label><label class="campo" for="contato-mensagem"><span>Message</span><textarea id="contato-mensagem" name="mensagem" rows="5" required></textarea></label>
+    <input type="text" name="_honey" class="pote" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="botao" type="submit"><span class="botao-texto">Send message</span></button>
+    <p class="form-status" role="status" aria-live="polite"></p>
+  </form>
+</section>
+</main>
+<footer class="rodape">
+  <div class="rodape-pixo" aria-hidden="true">SHOGU</div>
+  <a href="/en/" class="rodape-logo"><img src="/assets/img/shg.png" alt="SHG" width="110"></a>
+  <nav><a href="/en/works/">Works</a><a href="/en/design/">Design</a><a href="/en/ilustracao/">Illustration</a><a href="/en/shop/">Shop</a><a href="/en/sobre/">About</a></nav>
+  <p>Gustavo “Shogu” Albanese · São Paulo</p>
+</footer>
+<dialog class="zoom" aria-label="Enlarged image">
+  <div class="zoom-palco"><img alt=""></div>
+  <p class="zoom-legenda"></p>
+  <span class="zoom-dica">Click the image to zoom in</span>
+  <button class="zoom-fechar" aria-label="Close">×</button>
+</dialog>
+</body>
+</html>

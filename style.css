@@ -64,6 +64,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .topo nav a[aria-current] { color: var(--amarelo); }
 .topo-cta { background: var(--tinta-vermelha); padding: 9px 14px 6px !important; box-shadow: 3px 3px 0 var(--branco); transition: transform var(--rapido) var(--entra), box-shadow var(--rapido) var(--entra); }
 .topo-cta:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--branco); }
+/* troca de idioma PT / EN */
+.idioma { display: flex; border: 2px solid rgba(247,248,247,.35); }
+.idioma a { padding: 6px 9px 5px; font: 800 12px/1 var(--texto); letter-spacing: .08em; text-decoration: none; color: var(--tinta-suave); transition: background-color var(--rapido), color var(--rapido); }
+.idioma a:hover { color: var(--branco); }
+.idioma a[aria-current] { background: var(--branco); color: var(--contorno); }
 .menu-botao { display: none; width: 46px; height: 42px; padding: 10px 9px; background: var(--tinta-vermelha); border: 2px solid var(--branco); cursor: pointer; flex-direction: column; justify-content: space-between; }
 .menu-botao span { display: block; height: 3px; background: var(--branco); transition: transform var(--padrao) var(--entra), opacity var(--rapido); }
 .menu-aberto .menu-botao span:nth-child(1) { transform: translateY(8.5px) rotate(45deg); }
@@ -122,7 +127,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 /* ---------- mosaico de trabalhos (home) ---------- */
 /* 6 destaques: o 1º grande (2×2) e 5 quadrados em volta, numa grade de 3 colunas */
-.mosaico { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 1100px; }
+.destaques { width: min(100%, calc(1200px + 2 * var(--margem))); margin-inline: auto; }  /* título, "ver todos" e mosaico centralizados juntos */
+.mosaico { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .mosaico-item { position: relative; overflow: hidden; aspect-ratio: 1; border: 3px solid var(--contorno); text-decoration: none; }
 .mosaico-item:first-child { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
 .mosaico-item img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--lento) var(--entra), filter var(--padrao); }
@@ -243,7 +249,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .contato { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 520px); gap: clamp(32px, 5vw, 72px); align-items: start;
   padding: clamp(64px, 9vw, 110px) var(--margem); background: var(--fundo-alto); border-top: 6px solid var(--tinta-vermelha); }
 .contato-titulo { margin: 0 0 14px; font: 800 clamp(40px, 6vw, 80px)/1 var(--texto); text-transform: uppercase; -webkit-text-stroke: 2px var(--contorno); paint-order: stroke fill; text-shadow: 5px 5px 0 var(--contorno); }
-.contato-texto > p { max-width: 34em; margin: 0 0 26px; font-size: 18px; }
+/* o texto e as caixas acompanham a largura do título (width 0 + min-width 100% = não alargam o bloco) */
+.contato-texto { width: fit-content; max-width: 100%; }
+.contato-texto > p, .contato-texto > .redes { width: 0; min-width: 100%; }
+.contato-texto > p { margin: 0 0 26px; font-size: 18px; }
 .redes { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; list-style: none; padding: 0; margin: 0; }
 .redes a { display: flex; flex-direction: column; padding: 12px 16px; background: var(--fundo); border: 3px solid var(--contorno); box-shadow: var(--sombra); text-decoration: none; font-weight: 800; font-size: 17px; overflow-wrap: anywhere;
   transition: transform var(--rapido) var(--entra), box-shadow var(--rapido) var(--entra); }
@@ -303,6 +312,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 @media (max-width: 960px) {
   .relogio { display: none; }
   .topo { justify-content: space-between; }
+  .idioma { margin-left: auto; }
   .menu-botao { display: flex; }
   .topo nav { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: stretch; gap: 0;
     background: var(--contorno); border-bottom: 3px solid var(--tinta-vermelha); font-size: 28px; }

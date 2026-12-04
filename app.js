@@ -106,6 +106,12 @@
 
   // ---------- formulários: enviam direto para o e-mail (FormSubmit, grátis) ----------
   const DESTINO = "https://formsubmit.co/ajax/gupose@gmail.com";
+  const EN = raiz.lang === "en";
+  const MSG = EN
+    ? { campos: "Please check the highlighted fields.", enviando: "Sending…", ok: "Message sent! I’ll reply to your email.", spam: "Message sent!",
+        erro: 'Couldn’t send it right now. Email me at <a href="mailto:gupose@gmail.com">gupose@gmail.com</a>.' }
+    : { campos: "Confere os campos marcados.", enviando: "Enviando…", ok: "Mensagem enviada! Eu respondo no seu e-mail.", spam: "Mensagem enviada!",
+        erro: 'Não deu para enviar agora. Me escreve em <a href="mailto:gupose@gmail.com">gupose@gmail.com</a>.' };
   document.querySelectorAll("form[data-form]").forEach(form => {
     const status = form.querySelector(".form-status");
     const botao = form.querySelector("button[type=submit]");
@@ -119,26 +125,26 @@
         if (ruim) { void rotulo.offsetWidth; rotulo.classList.add("erro"); valido = false; }
       });
       status.className = "form-status";
-      if (!valido) { status.textContent = "Confere os campos marcados."; status.classList.add("falhou"); return; }
+      if (!valido) { status.textContent = MSG.campos; status.classList.add("falhou"); return; }
       const dados = Object.fromEntries(new FormData(form));
-      if (dados._honey) { form.classList.add("enviado"); status.textContent = "Mensagem enviada!"; return; }
+      if (dados._honey) { form.classList.add("enviado"); status.textContent = MSG.spam; return; }
       delete dados._honey;
       dados._subject = `${form.dataset.assunto}: ${dados.nome}`;
       dados._replyto = dados.email;
       dados._template = "table";
       dados._captcha = "false";
       botao.setAttribute("aria-busy", "true");
-      status.textContent = "Enviando…";
+      status.textContent = MSG.enviando;
       try {
         const r = await fetch(DESTINO, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(dados) });
         const j = await r.json().catch(() => ({}));
         if (!r.ok || j.success === "false" || j.success === false) throw new Error(j.message || r.status);
         form.classList.add("enviado");
         status.classList.add("ok");
-        status.textContent = "Mensagem enviada! Eu respondo no seu e-mail.";
+        status.textContent = MSG.ok;
       } catch (err) {
         status.classList.add("falhou");
-        status.innerHTML = 'Não deu para enviar agora. Me escreve em <a href="mailto:gupose@gmail.com">gupose@gmail.com</a>.';
+        status.innerHTML = MSG.erro;
       } finally {
         botao.removeAttribute("aria-busy");
       }
