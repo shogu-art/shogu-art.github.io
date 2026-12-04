@@ -331,7 +331,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .foto-fita::before, .foto-fita::after { width: 84px; height: 26px; }
   .foto-fita::before { left: -16px; }
   .foto-fita::after { right: -14px; }
-  .escolha-item { min-height: 150px; padding-inline: 16px; }
+  .escolha { overflow: hidden; }
+  .escolha-item { min-height: 150px; padding-inline: 16px; overflow: hidden; }  /* mesmo com fonte maior (zoom de texto do celular), nada passa da tela */
   .escolha-titulo { font-size: clamp(34px, 10.5vw, 64px); border-width: 3px; max-width: 100%; }
   .faixa-adesivos { height: 150px; background-size: auto 185%; background-position: center 48%; }
   .cartao-grande { grid-column: span 1; grid-row: span 1; aspect-ratio: 4 / 3.1; }
