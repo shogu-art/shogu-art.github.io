@@ -147,6 +147,19 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 95; pointer-event
 .mosaico-item:hover img { transform: scale(1.06); }
 .mosaico-item:hover span, .mosaico-item:focus-visible span { opacity: 1; transform: none; }
 
+/* ---------- últimos posts do Instagram (home) ---------- */
+.insta { width: min(100%, calc(1200px + 2 * var(--margem))); margin-inline: auto; padding-top: 0; }
+.insta[hidden] { display: none; }
+.insta-grade { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+.insta-post { position: relative; display: block; aspect-ratio: 1; overflow: hidden; border: 3px solid var(--contorno); box-shadow: var(--sombra);
+  animation: aparece var(--lento) var(--entra) both; animation-delay: calc(var(--i, 0) * 60ms); opacity: 0;
+  transition: transform var(--rapido) var(--entra), box-shadow var(--rapido) var(--entra); }
+.insta-post img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--lento) var(--entra); }
+.insta-post:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--tinta-vermelha); }
+.insta-post:hover img { transform: scale(1.06); }
+.insta-video::after { content: ""; position: absolute; top: 8px; right: 8px; border-left: 12px solid var(--branco); border-top: 7px solid transparent; border-bottom: 7px solid transparent;
+  filter: drop-shadow(1px 1px 0 var(--contorno)); }
+
 /* ---------- Ilustração x Design ---------- */
 .escolha { position: relative; display: grid; background: var(--fundo); border-block: 3px solid var(--contorno); }
 .escolha-item { display: flex; align-items: center; justify-content: center; padding: clamp(28px, 5vw, 56px) var(--margem); text-decoration: none;
@@ -352,6 +365,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 95; pointer-event
   .sobre-foto { max-width: 260px; }
   .arte-info { position: static; }
   .mosaico { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .insta-grade { grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .mosaico-item:first-child { grid-row: span 1; aspect-ratio: 2 / 1.2; }
   .mosaico-item:nth-child(6) { display: none; }
   .mosaico-item span { opacity: 1; transform: none; }

@@ -1,0 +1,29 @@
+# Atualiza os últimos posts do Instagram na home, 1 vez por dia (grátis).
+# Também dá para rodar na mão: aba Actions → "Posts do Instagram" → Run workflow.
+name: Posts do Instagram
+on:
+  schedule:
+    - cron: "17 13 * * *"   # todo dia às 10h17 de Brasília
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Baixar posts
+        env:
+          BEHOLD_URL: ${{ secrets.BEHOLD_URL }}
+        run: python .github/scripts/instagram.py
+      - name: Salvar se mudou
+        run: |
+          git add -A insta.json assets/img/insta 2>/dev/null || true
+          if git diff --cached --quiet; then echo "Sem posts novos."; exit 0; fi
+          git config user.name "Gustavo Albanese"
+          git config user.email "shogu-art@users.noreply.github.com"
+          git commit -m "Instagram: posts atualizados"
+          git push

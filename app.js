@@ -115,6 +115,28 @@
     document.querySelector(".lista-trabalhos").addEventListener("pointerleave", esconde);
   }
 
+  // ---------- últimos posts do Instagram (insta.json, atualizado 1 vez por dia pelo GitHub) ----------
+  const insta = document.querySelector("[data-insta]");
+  if (insta) {
+    fetch("/insta.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(d => {
+      const posts = d && d.posts || [];
+      if (!posts.length) return;
+      const grade = insta.querySelector("[data-insta-grade]");
+      posts.forEach((p, i) => {
+        const a = document.createElement("a");
+        a.className = "insta-post" + (p.video ? " insta-video" : "");
+        a.href = p.link; a.target = "_blank"; a.rel = "noopener";
+        a.style.setProperty("--i", i);
+        a.setAttribute("aria-label", (EN ? "Instagram post: " : "Post no Instagram: ") + (p.legenda || ""));
+        const img = new Image();
+        img.src = p.img; img.alt = p.legenda || ""; img.loading = "lazy"; img.decoding = "async";
+        a.append(img);
+        grade.append(a);
+      });
+      insta.hidden = false;
+    }).catch(() => {});
+  }
+
   // ---------- filtros da página Design ----------
   const grade = document.querySelector("[data-grade]");
   document.querySelectorAll(".filtro").forEach(b => b.addEventListener("click", () => {
