@@ -3,216 +3,82 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gustavo "Shogu" Albanese · Ilustração e design</title>
-<meta name="description" content="Portfólio de Gustavo &quot;Shogu&quot; Albanese: ilustração, design gráfico, identidade visual e motion. São Paulo. Disponível para freelance e tempo integral.">
-<meta property="og:title" content="Gustavo &quot;Shogu&quot; Albanese · Portfólio">
-<meta property="og:description" content="Ilustração, design gráfico, identidade visual e motion. Disponível para freelance e tempo integral.">
+<title>Gustavo “Shogu” Albanese · Ilustração e design</title>
+<meta name="description" content="Portfólio de Gustavo “Shogu” Albanese: ilustração, design gráfico, identidade visual e motion. São Paulo.">
+<meta property="og:title" content="Gustavo “Shogu” Albanese · Ilustração e design">
+<meta property="og:description" content="Portfólio de Gustavo “Shogu” Albanese: ilustração, design gráfico, identidade visual e motion. São Paulo.">
 <meta property="og:image" content="https://shogu-art.github.io/assets/img/ilustracoes/kois.jpg">
-<link rel="icon" href="assets/img/hello-shogu.png">
+<link rel="icon" href="/assets/img/hello-shogu.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="/style.css?v=7">
+<script>(function(d){var calmo=matchMedia("(prefers-reduced-motion: reduce)").matches;if(!calmo)d.classList.add("js");if(!sessionStorage.getItem("shogu-intro")&&!calmo)d.classList.add("com-intro");})(document.documentElement);</script>
+<script src="/app.js?v=7" defer></script>
 </head>
-<body>
-
+<body data-pagina="home">
+<div class="intro" aria-hidden="true">
+  <video muted playsinline preload="auto" poster="/assets/video/logo-intro-final.jpg">
+    <source src="/assets/video/logo-intro.webm" type="video/webm">
+    <source src="/assets/video/logo-intro.mp4" type="video/mp4">
+  </video>
+  <button class="intro-pular" tabindex="-1">Pular</button>
+</div>
 <header class="topo">
-  <a href="#inicio" class="topo-logo" aria-label="Início"><img src="assets/img/hello-shogu.png" alt="Hello my name is Shogu"></a>
-  <button class="menu-botao" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
-    <span></span><span></span><span></span>
-  </button>
-  <nav id="menu">
-    <a href="#ilustracao">Ilustração</a>
-    <a href="#design">Design</a>
-    <a href="#videos">Vídeos</a>
-    <a href="#sobre">Sobre</a>
-    <a href="#contato" class="topo-cta">Contato</a>
-  </nav>
+  <a href="/" class="topo-logo" aria-label="Início"><img src="/assets/img/hello-shogu.png" alt="Hello my name is Shogu"></a>
+  <span class="relogio" aria-hidden="true">São Paulo · <span data-relogio>--:--</span></span>
+  <button class="menu-botao" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+  <nav id="menu"><a href="/works/">Works</a><a href="/design/">Design</a><a href="/ilustracao/">Ilustração</a><a href="/shop/">Shop</a><a href="/sobre/">Sobre</a><a href="#contato" class="topo-cta">Contato</a></nav>
 </header>
-
 <main>
-  <section id="inicio" class="hero">
-    <h1 class="nome">Gustavo <span class="nome-shogu">“Shogu”</span> Albanese</h1>
+<section class="hero">
+    <h1 class="nome"><span class="nome-linha">Gustavo</span> <span class="nome-shogu">“Shogu”</span> <span class="nome-linha">Albanese</span></h1>
     <div class="hero-corpo">
-      <figure class="foto-fita">
-        <img src="assets/img/gustavo.jpg" alt="Gustavo Albanese em frente a uma parede com grafite">
-      </figure>
+      <figure class="foto-fita"><img src="/assets/img/gustavo.jpg" alt="Gustavo Albanese em frente a uma parede com grafite"></figure>
       <div class="hero-texto">
         <p class="hero-sub">Sou <strong>ilustrador e artista visual</strong>, e também faço design gráfico com foco em <strong>design e criação de identidade visual</strong>.</p>
         <p>Formado em Artes Visuais (FEBASP) e Design Gráfico (USCS), em São Paulo. Em cada projeto, acadêmico ou profissional, busco somar com uma visão participativa e colaborativa.</p>
         <p class="selo-livre">Disponível para freelance e tempo integral</p>
-        <div class="hero-botoes">
-          <a class="botao" href="#ilustracao">Ver trabalhos</a>
-          <a class="botao botao-linha" href="#contato">Falar comigo</a>
-        </div>
+        <div class="hero-botoes"><a class="botao" href="/works/">Ver trabalhos</a><a class="botao botao-linha" href="#contato">Falar comigo</a></div>
       </div>
     </div>
   </section>
-
+  <div class="servicos" aria-label="Serviços"><div class="servicos-trilho"><span>Ilustração</span><span>Identidade visual</span><span>Design gráfico</span><span>Motion design</span><span>Concept art</span><span>Social media</span><span>Ilustração</span><span>Identidade visual</span><span>Design gráfico</span><span>Motion design</span><span>Concept art</span><span>Social media</span></div></div>
+  <section class="secao">
+    <div class="secao-cabeca"><h2 class="faixa">Trabalhos</h2><a class="link-seta" href="/works/">Ver todos</a></div>
+    <div class="mosaico"><a class="mosaico-item" href="/ilustracao/beautiful-nature/" style="--i:0"><img loading="lazy" src="/assets/img/ilustracoes/beautiful-nature.jpg" alt="Beautiful Nature"><span>Beautiful Nature</span></a><a class="mosaico-item" href="/design/" style="--i:1"><img loading="lazy" src="https://mir-s3-cdn-cf.behance.net/projects/808/bcb5f0248432885.Y3JvcCwyNTYzLDIwMDUsNTAsMA.jpg" alt="Ilustração editorial: capa de livro"><span>Ilustração editorial: capa de livro</span></a><a class="mosaico-item" href="/ilustracao/brasilidades/" style="--i:2"><img loading="lazy" src="/assets/img/ilustracoes/brasilidades.jpg" alt="Brasilidades"><span>Brasilidades</span></a><a class="mosaico-item" href="/design/" style="--i:3"><img loading="lazy" src="https://mir-s3-cdn-cf.behance.net/projects/808/02b504247884639.Y3JvcCwxMjAwLDkzOCwzOCw0Nw.jpg" alt="Brava Brewing"><span>Brava Brewing</span></a><a class="mosaico-item" href="/ilustracao/cyborg-samurai/" style="--i:4"><img loading="lazy" src="/assets/img/ilustracoes/cyborg-samurai.jpg" alt="Cyborg Samurai"><span>Cyborg Samurai</span></a><a class="mosaico-item" href="/design/" style="--i:5"><img loading="lazy" src="https://mir-s3-cdn-cf.behance.net/projects/808/062eac252163423.Y3JvcCwxMzc5LDEwNzksMjY5LDA.jpg" alt="Futuristic City Motion"><span>Futuristic City Motion</span></a><a class="mosaico-item" href="/ilustracao/kois/" style="--i:6"><img loading="lazy" src="/assets/img/ilustracoes/kois.jpg" alt="Kois"><span>Kois</span></a><a class="mosaico-item" href="/design/" style="--i:7"><img loading="lazy" src="https://mir-s3-cdn-cf.behance.net/projects/808/844935250187851.Y3JvcCwxMzA5LDEwMjQsMTA2LDA.png" alt="Kit de boas-vindas Salão Dara"><span>Kit de boas-vindas Salão Dara</span></a><a class="mosaico-item" href="/ilustracao/isso-nao-e-uma-obra-de-arte/" style="--i:8"><img loading="lazy" src="/assets/img/ilustracoes/isso-nao-e-uma-obra-de-arte.jpg" alt="Isso não é uma obra de arte"><span>Isso não é uma obra de arte</span></a><a class="mosaico-item" href="/design/" style="--i:9"><img loading="lazy" src="https://mir-s3-cdn-cf.behance.net/projects/808/ac54fb247516357.Y3JvcCwzMDM1LDIzNzQsMzM4LDA.jpg" alt="Rito de Fogo"><span>Rito de Fogo</span></a><a class="mosaico-item" href="/ilustracao/e-isso-podcast/" style="--i:10"><img loading="lazy" src="/assets/img/ilustracoes/e-isso-podcast.jpg" alt="É isso Podcast"><span>É isso Podcast</span></a><a class="mosaico-item" href="/ilustracao/drunk-dog/" style="--i:11"><img loading="lazy" src="/assets/img/ilustracoes/drunk-dog.jpg" alt="Drunk Dog"><span>Drunk Dog</span></a></div>
+  </section>
   <section class="escolha" aria-label="Escolha uma área">
-    <a class="escolha-item" href="#ilustracao">
-      <span class="escolha-titulo">Ilustração</span>
-    </a>
+    <a class="escolha-item escolha-ilustracao" href="/ilustracao/"><span class="escolha-titulo">Ilustração</span></a>
     <div class="papel-rasgado" aria-hidden="true"></div>
-    <a class="escolha-item" href="#design">
-      <span class="escolha-titulo">Design</span>
-    </a>
+    <a class="escolha-item escolha-design" href="/design/"><span class="escolha-titulo">Design</span></a>
   </section>
-
-  <section id="ilustracao" class="secao">
-    <div class="secao-cabeca">
-      <h2 class="faixa">Ilustração</h2>
-    </div>
-    <div class="galeria" id="galeria"></div>
-  </section>
-
   <div class="faixa-adesivos" role="img" aria-label="Adesivos e tags do Shogu"></div>
-
-  <section id="design" class="secao">
-    <div class="secao-cabeca">
-      <h2 class="faixa">Design</h2>
-      <div class="filtros" role="group" aria-label="Filtrar projetos">
-        <button class="filtro ativo" data-f="tudo">Tudo</button>
-        <button class="filtro" data-f="identidade">Identidade</button>
-        <button class="filtro" data-f="ilustracao">Ilustração</button>
-        <button class="filtro" data-f="motion">Motion</button>
-      </div>
-    </div>
-    <div class="grade" id="grade"></div>
-    <p class="mais">Cada projeto completo, com processo, está no <a href="https://www.behance.net/gustavoalbanese" target="_blank" rel="noopener">Behance</a>.</p>
-  </section>
-
-  <section id="videos" class="secao secao-parede">
-    <div class="secao-cabeca">
-      <h2 class="faixa">No canal</h2>
-      <p class="secao-nota">No YouTube, como Shogu, eu mostro o processo de verdade: estudo, freela e portfólio, com erro e acerto.</p>
-    </div>
-    <div class="videos" id="videos-lista"></div>
-    <p class="mais"><a href="https://www.youtube.com/@Shogu_art" target="_blank" rel="noopener">Todos os vídeos em @Shogu_art</a></p>
-  </section>
-
-  <section id="sobre" class="secao sobre">
-    <figure class="foto-fita sobre-foto">
-      <img src="assets/img/shogu-perfil.jpg" alt="Shogu, o avatar do Gustavo, em fundo bordô">
-    </figure>
-    <div>
-      <h2 class="faixa">Sobre</h2>
-      <p class="sobre-oi">Opa, bem? Meu nome é <strong>Gustavo Albanese</strong>.</p>
-      <p>Sou ilustrador e designer gráfico, o que basicamente quer dizer que eu gosto de transformar ideia em projeto visual, rascunho e qualquer coisa que acabe ficando interessante. Tenho 23 anos, moro no Brasil e estou sempre querendo aprender mais e conhecer o máximo de gente que a vida colocar no caminho.</p>
-      <p>No pessoal, jogar <strong>videogame</strong> é um dos meus hobbies favoritos, junto com <strong>ouvir música</strong> e viver a <strong>cultura de rua e o hip-hop</strong>, dois mundos que me inspiram muito.</p>
-      <h3 class="sub">Conhecimentos</h3>
-      <ul class="ferramentas">
-        <li>Photoshop</li><li>Illustrator</li><li>Figma</li><li>Clip Studio Paint</li><li>After Effects</li><li>Premiere</li><li>CapCut</li><li>Canva</li><li>WordPress</li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="contato" class="secao contato">
+<section id="contato" class="contato">
+  <div class="contato-texto">
     <h2 class="contato-titulo">Bora fazer <span class="amarelo">um projeto?</span></h2>
-    <p>Quer conversar, pedir um orçamento, encomendar uma ilustração ou só tomar alguma coisa por aí? É só chamar :)</p>
-    <div class="redes">
-      <a href="https://www.instagram.com/shogubr_art/" target="_blank" rel="noopener"><small>Instagram</small>@shogubr_art</a>
-      <a href="https://www.behance.net/gustavoalbanese" target="_blank" rel="noopener"><small>Behance</small>gustavoalbanese</a>
-      <a href="https://www.youtube.com/@Shogu_art" target="_blank" rel="noopener"><small>YouTube</small>@Shogu_art</a>
-    </div>
-  </section>
+    <p>Quer conversar, pedir um orçamento, encomendar uma ilustração ou só tomar alguma coisa por aí? Manda uma mensagem por aqui que chega direto no meu e-mail.</p>
+    <ul class="redes"><li><a href="mailto:gupose@gmail.com"><small>E-mail</small>gupose@gmail.com</a></li><li><a href="https://www.linkedin.com/in/gustavo-albanese-798ab01b7/" target=_blank rel=noopener><small>LinkedIn</small>Gustavo Albanese</a></li><li><a href="https://www.instagram.com/shogubr_art/" target=_blank rel=noopener><small>Instagram</small>@shogubr_art</a></li><li><a href="https://www.behance.net/gustavoalbanese" target=_blank rel=noopener><small>Behance</small>gustavoalbanese</a></li><li><a href="https://www.youtube.com/@Shogu_art" target=_blank rel=noopener><small>YouTube</small>@Shogu_art</a></li></ul>
+  </div>
+  <form class="form" data-form data-assunto="Mensagem pelo site" novalidate>
+    <label class="campo" for="contato-nome"><span>Seu nome</span><input id="contato-nome" name="nome" type="text" required></label><label class="campo" for="contato-email"><span>Seu e-mail</span><input id="contato-email" name="email" type="email" required></label><label class="campo" for="contato-mensagem"><span>Mensagem</span><textarea id="contato-mensagem" name="mensagem" rows="5" required></textarea></label>
+    <input type="text" name="_honey" class="pote" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="botao" type="submit"><span class="botao-texto">Enviar mensagem</span></button>
+    <p class="form-status" role="status" aria-live="polite"></p>
+  </form>
+</section>
 </main>
-
 <footer class="rodape">
   <div class="rodape-pixo" aria-hidden="true">SHOGU</div>
-  <img src="assets/img/shg.png" alt="SHG" width="120">
-  <nav>
-    <a href="#ilustracao">Ilustração</a><a href="#design">Design</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a>
-  </nav>
+  <a href="/" class="rodape-logo"><img src="/assets/img/shg.png" alt="SHG" width="110"></a>
+  <nav><a href="/works/">Works</a><a href="/design/">Design</a><a href="/ilustracao/">Ilustração</a><a href="/shop/">Shop</a><a href="/sobre/">Sobre</a></nav>
   <p>Gustavo “Shogu” Albanese · São Paulo</p>
 </footer>
-
-<dialog id="zoom" class="zoom">
+<dialog class="zoom" aria-label="Imagem ampliada">
+  <div class="zoom-palco"><img alt=""></div>
+  <p class="zoom-legenda"></p>
+  <span class="zoom-dica">Clique na imagem para aproximar</span>
   <button class="zoom-fechar" aria-label="Fechar">×</button>
-  <img alt="">
-  <p></p>
 </dialog>
-
-<script>
-// menu do celular: abre e fecha; fecha ao escolher uma seção
-const topo = document.querySelector(".topo");
-const menuBotao = document.querySelector(".menu-botao");
-const abrirMenu = aberto => {
-  topo.classList.toggle("menu-aberto", aberto);
-  menuBotao.setAttribute("aria-expanded", aberto);
-  menuBotao.setAttribute("aria-label", aberto ? "Fechar menu" : "Abrir menu");
-};
-menuBotao.addEventListener("click", () => abrirMenu(!topo.classList.contains("menu-aberto")));
-document.querySelectorAll("#menu a").forEach(a => a.addEventListener("click", () => abrirMenu(false)));
-
-const ilustracoes = [
-  ["beautiful-nature", "Beautiful Nature"],
-  ["brasilidades", "Brasilidades"],
-  ["cyborg-samurai", "Cyborg Samurai"],
-  ["kois", "Kois"],
-  ["isso-nao-e-uma-obra-de-arte", "Isso não é uma obra de arte"],
-  ["e-isso-podcast", "É isso Podcast"],
-  ["drunk-dog", "Drunk Dog"],
-  ["fanart", "Fanart"],
-  ["hype", "N**** Hype"],
-];
-document.getElementById("galeria").innerHTML = ilustracoes.map(([f, t]) => `
-  <button class="peca" data-src="assets/img/ilustracoes/${f}.jpg" data-t="${t}">
-    <img loading="lazy" src="assets/img/ilustracoes/${f}.jpg" alt="${t}">
-    <span>${t}</span>
-  </button>`).join("");
-const zoom = document.getElementById("zoom");
-document.querySelectorAll(".peca").forEach(b => b.addEventListener("click", () => {
-  zoom.querySelector("img").src = b.dataset.src;
-  zoom.querySelector("img").alt = b.dataset.t;
-  zoom.querySelector("p").textContent = b.dataset.t;
-  zoom.showModal();
-}));
-zoom.addEventListener("click", e => { if (e.target === zoom || e.target.classList.contains("zoom-fechar")) zoom.close(); });
-
-const BEHANCE = "https://www.behance.net/gallery/";
-const CAPA = "https://mir-s3-cdn-cf.behance.net/projects/808/";
-const trabalhos = [
-  { t: "Ilustração editorial: capa de livro", d: "Projeto fantasma", c: "ilustracao", id: "248432885/Ilustracao-Editorial-Capa-de-livro-(Projeto-Fantasma)", img: "bcb5f0248432885.Y3JvcCwyNTYzLDIwMDUsNTAsMA.jpg", grande: true },
-  { t: "Brava Brewing", d: "Identidade de cervejaria, projeto fantasma", c: "identidade", id: "247884639/Brava-Brewing-(Projeto-Fantasma)", img: "02b504247884639.Y3JvcCwxMjAwLDkzOCwzOCw0Nw.jpg" },
-  { t: "Futuristic City Motion", d: "Animação de cidade futurista", c: "motion", id: "252163423/Futuristic-City-Motion-Second-Animation-Project", img: "062eac252163423.Y3JvcCwxMzc5LDEwNzksMjY5LDA.jpg" },
-  { t: "Kit de boas-vindas Salão Dara", d: "Identidade e papelaria (fictício)", c: "identidade", id: "250187851/Kit-de-boas-vindas-Salao-Dara-(Ficticio)", img: "844935250187851.Y3JvcCwxMzA5LDEwMjQsMTA2LDA.png" },
-  { t: "Rito de Fogo", d: "Ilustração, projeto fantasma", c: "ilustracao", id: "247516357/Rito-de-Fogo-(Projeto-Fantasma)", img: "ac54fb247516357.Y3JvcCwzMDM1LDIzNzQsMzM4LDA.jpg" },
-  { t: "Block Party Kitchen", d: "Identidade visual: Jeremy", c: "identidade", id: "247611843/Block-Party-Kitchen-Jeremy", img: "20c044247611843.Y3JvcCwyODYyLDIyMzksNTY2LDM4Mg.jpg", grande: true },
-  { t: "Animação de apresentação", d: "Motion design", c: "motion", id: "251723175/Animacao-de-apresentacao-(Motion-Design)", img: "19ddf9251723175.Y3JvcCw4MjEsNjQyLDI5MCwzNzY.jpg" },
-  { t: "Social media: posts e vídeos", d: "Peças para redes", c: "motion identidade", id: "250889189/Social-Media-PostsVideos", img: "90717a250889189.Y3JvcCw5ODEsNzY4LDE5Niww.jpg" },
-  { t: "Capas de álbum", d: "Projeto universitário", c: "ilustracao identidade", id: "246565191/Capas-de-Album-(Projeto-universitario)", img: "85d981246565191.Y3JvcCwzMzA5LDI1ODgsMCwzNjA.jpg" },
-  { t: "Projeto Integrado USCS", d: "Projeto universitário", c: "identidade", id: "246556257/Projeto-Integrado-USCS-(Projeto-universitario)", img: "95bb71246556257.Y3JvcCwyODYyLDIyMzksNTU5LDM1NA.jpg" },
-  { t: "Projeto Integrado USCS", d: "Em equipe", c: "identidade", id: "246555547/Projeto-Integrado-USCS", img: "4d8021246555547.Y3JvcCwxMzgwLDEwODAsMjcwLDA.jpg" },
-  { t: "Projeto Integrado USCS", d: "Projeto universitário", c: "identidade", id: "246554251/Projeto-Integrado-USCS", img: "628d1c246554251.Y3JvcCw0MjYxLDMzMzMsNzI3LDA.png" },
-];
-const NOMES = { ilustracao: "Ilustração", identidade: "Identidade", motion: "Motion" };
-const grade = document.getElementById("grade");
-grade.innerHTML = trabalhos.map(p => `
-  <a class="cartao${p.grande ? " cartao-grande" : ""}" data-c="${p.c}" href="${BEHANCE + p.id}" target="_blank" rel="noopener">
-    <img loading="lazy" src="${CAPA + p.img}" alt="${p.t}">
-    <span class="cartao-info"><strong>${p.t}</strong><small>${p.d}</small></span>
-    <span class="cartao-tag">${p.c.split(" ").map(c => NOMES[c]).join(" · ")}</span>
-  </a>`).join("");
-document.querySelectorAll(".filtro").forEach(b => b.addEventListener("click", () => {
-  document.querySelectorAll(".filtro").forEach(x => x.classList.toggle("ativo", x === b));
-  const f = b.dataset.f;
-  grade.querySelectorAll(".cartao").forEach(c => { c.hidden = f !== "tudo" && !c.dataset.c.split(" ").includes(f); });
-}));
-
-const videos = [
-  { id: "Q40fDafrBM8", t: "Projetos fantasma para portfólio", d: "Design e ilustração" },
-  { id: "sPJFbXa2ry0", t: "Freela de colorização de storyboard", d: "Clip Studio Paint" },
-  { id: "_TTVWCnpYq8", t: "8º mês de estudo: corpo humano do zero", d: "Diário de estudo" },
-  { id: "hM1BaiCCuyM", t: "Será que meus estudos estão funcionando?", d: "Aplicação" },
-  { id: "CPlsJXJbrj4", t: "O que aprendi estudando rostos por 30 dias", d: "Diário de estudo" },
-  { id: "aHsIBd5HDFA", t: "Tour pelos meus sketchbooks", d: "Série em Shorts, 4 partes" },
-];
-document.getElementById("videos-lista").innerHTML = videos.map(v => `
-  <a class="video" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">
-    <span class="video-img"><img loading="lazy" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt=""><span class="play" aria-hidden="true"></span></span>
-    <strong>${v.t}</strong><small>${v.d}</small>
-  </a>`).join("");
-</script>
 </body>
 </html>
