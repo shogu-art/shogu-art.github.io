@@ -404,3 +404,20 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 95; pointer-event
 .arte-video video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: var(--contorno); border: 3px solid var(--contorno); box-shadow: 6px 6px 0 var(--contorno); }
 .arte-video figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 14px; margin-top: 10px; font-size: 15px; }
 .arte-midia > .arte-principal + .arte-principal, .arte-midia > .arte-legenda + .arte-principal { margin-top: clamp(28px, 4vw, 44px); }
+
+/* ---------- estudos diversos: página de cada tema ---------- */
+.estudo-cabeca { max-width: 46em; margin-bottom: clamp(20px, 3vw, 36px); }
+.estudo-cabeca h1 { margin: 0 0 8px; font: 400 clamp(44px, 6vw, 88px)/.95 var(--display); text-transform: uppercase; color: var(--amarelo); text-shadow: 4px 4px 0 var(--contorno); }
+.estudo-texto { margin: 0 0 1em; font-size: 18px; max-width: 34em; }
+.estudo-secao { margin-top: clamp(28px, 4vw, 48px); }
+.estudo-secao .sub { margin-top: 0; }
+.estudo-grade { columns: 4 240px; column-gap: 16px; }
+.estudo-fig { margin: 0 0 16px; break-inside: avoid; }
+.estudo-fig .arte-extra { box-shadow: 5px 5px 0 var(--contorno); }
+.estudo-fig figcaption { margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--tinta-suave); line-height: 1.3; }
+.estudo-grade + .arte-videos-grade { margin-top: 22px; }
+.estudo .arte-video video { aspect-ratio: 1; }
+.lista-cabeca .voltar { margin-bottom: 0; }
+@media (max-width: 860px) { .estudo-grade { columns: 2 140px; column-gap: 12px; } .estudo-fig { margin-bottom: 12px; } }
+.estudo-grade.estudo-poucas { columns: 2 320px; max-width: 1100px; }
+.estudo-grade.estudo-uma { columns: 1; max-width: 900px; }
