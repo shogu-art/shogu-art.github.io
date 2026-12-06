@@ -403,3 +403,4 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 95; pointer-event
 .arte-video { margin: 0; }
 .arte-video video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: var(--contorno); border: 3px solid var(--contorno); box-shadow: 6px 6px 0 var(--contorno); }
 .arte-video figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 14px; margin-top: 10px; font-size: 15px; }
+.arte-midia > .arte-principal + .arte-principal, .arte-midia > .arte-legenda + .arte-principal { margin-top: clamp(28px, 4vw, 44px); }
