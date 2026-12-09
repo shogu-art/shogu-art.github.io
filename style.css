@@ -29,15 +29,33 @@ button, input, select, textarea { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--amarelo); outline-offset: 3px; }
 .amarelo { color: var(--amarelo); }
 
-/* ---------- troca de página: tela vermelha com uma frase curta (ideia da Sixmorevodka) ----------
-   No clique a tela sobe cobrindo tudo (400 ms); na página nova ela continua lá e sai para cima. */
-.troca { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 0 var(--margem); background: var(--tinta-vermelha); color: var(--contorno);
-  pointer-events: none; visibility: hidden; transform: translateY(100%); }
-.troca-frase { font: 400 clamp(44px, 9vw, 132px)/.9 var(--display); text-transform: uppercase; text-align: center; text-wrap: balance; }
-.troca.cobre { visibility: visible; transform: none; pointer-events: auto; transition: transform var(--lento) var(--entra); }
-.troca.cobre .troca-frase { animation: palavra var(--lento) var(--entra) 80ms both; }
-.com-troca .troca { visibility: visible; transform: none; animation: troca-sai var(--lento) var(--sai) 250ms forwards; }
-@keyframes troca-sai { to { transform: translateY(-100%); visibility: hidden; } }
+/* ---------- troca de página (só entre as páginas do menu) ----------
+   Ideia do Gustavo (referencias/animacoes): o vermelho entra de lado em faixas; uma coluna de frases rola
+   e para na do centro (preta, as outras brancas); na página nova as brancas somem, a preta cresce e o vermelho sai pelo outro lado. */
+.troca { position: fixed; inset: 0; z-index: 90; overflow: hidden; pointer-events: none; visibility: hidden; }
+.troca-faixas { position: absolute; inset: 0; display: flex; flex-direction: column; }
+.troca-faixas i { flex: 1; margin-bottom: -1px; background: var(--tinta-vermelha); transform: translateX(101%); }
+.troca-faixas i:nth-child(2) { --n: 1; } .troca-faixas i:nth-child(3) { --n: 2; } .troca-faixas i:nth-child(4) { --n: 3; }
+.troca-rolo { --h: 1.08em; position: absolute; left: 0; right: 0; top: 50%; padding: 0 12px;
+  font: 400 clamp(22px, 9vw, 104px)/1 var(--display); text-transform: uppercase; text-align: center; white-space: nowrap;
+  transform: translateY(calc(var(--c, 0) * var(--h) * -1 - var(--h) / 2)); }
+.troca-lista span { display: block; height: var(--h); line-height: var(--h); color: var(--branco); }
+.troca-lista .centro { color: var(--contorno); }
+/* página antiga: faixas entram da direita, as frases rolam e param */
+.troca.cobre { visibility: visible; pointer-events: auto; }
+.troca.cobre .troca-faixas i { transform: none; transition: transform 420ms var(--entra) calc(var(--n, 0) * 60ms); }
+.troca.cobre .troca-lista { animation: rola 560ms var(--move) 200ms both; }
+@keyframes rola { from { transform: translateY(var(--de, 4.3em)); opacity: 0; } 25% { opacity: 1; } }
+/* página nova: brancas somem, a preta cresce, faixas saem para a esquerda */
+.com-troca .troca { visibility: visible; animation: troca-fim 0s linear 1150ms forwards; }
+.com-troca .troca-faixas i { transform: none; animation: faixa-sai 420ms var(--sai) calc(400ms + var(--n, 0) * 60ms) forwards; }
+.com-troca .troca-lista span:not(.centro) { animation: some 200ms var(--sai) forwards; }
+.com-troca .troca-lista .centro { animation: cresce 450ms var(--entra) 80ms forwards; }
+.com-troca .troca-rolo { animation: some 180ms var(--sai) 470ms forwards; }
+@keyframes faixa-sai { to { transform: translateX(-101%); } }
+@keyframes cresce { to { transform: scale(1.4); } }
+@keyframes some { to { opacity: 0; } }
+@keyframes troca-fim { to { visibility: hidden; } }
 .com-troca .nome > span { animation-delay: 520ms; }
 .com-troca .nome > span:nth-child(2) { animation-delay: 610ms; }
 .com-troca .nome > span:nth-child(3) { animation-delay: 700ms; }

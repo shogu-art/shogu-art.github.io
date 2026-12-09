@@ -64,14 +64,17 @@
     img.complete ? setTimeout(ok, 30) : img.addEventListener("load", ok);
   });
 
-  // ---------- troca de página: tela vermelha com uma frase curta ----------
-  // No clique num link interno a tela sobe cobrindo tudo e guarda a frase; a página nova mostra a mesma frase e tira a tela.
+  // ---------- troca de página: só entre as páginas do menu (início, works, design, ilustração, shop, sobre) ----------
+  // O vermelho entra de lado, uma coluna de frases rola e para na do centro; a página nova recebe a mesma coluna e termina o efeito.
+  // Entre trabalhos (lista -> arte, anterior/próxima) a troca é normal, sem efeito.
   const troca = document.querySelector(".troca");
   const FRASES = EN
     ? ["One more line.", "Paint on the wall.", "Hold the spray.", "Pencil in hand.", "Turning the page.", "Just one more sketch."]
     : ["Mais um traço.", "Tinta na parede.", "Segura o spray.", "Lápis na mão.", "Virando a página.", "Só mais um rabisco."];
-  if (raiz.classList.contains("com-troca")) setTimeout(() => raiz.classList.remove("com-troca"), 1000);
-  if (troca && !calmo) {
+  const MENU = ["/", "/works/", "/design/", "/ilustracao/", "/shop/", "/sobre/"];
+  const doMenu = p => MENU.includes(p.replace(/^\/en(?=\/)/, "").replace(/index\.html$/, ""));
+  if (raiz.classList.contains("com-troca")) setTimeout(() => raiz.classList.remove("com-troca"), 1250);
+  if (troca && !calmo && window.shoguRolo) {
     document.addEventListener("click", ev => {
       const a = ev.target.closest("a[href]");
       if (!a || ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
@@ -79,15 +82,20 @@
       const url = new URL(a.href, location.href);
       if (url.origin !== location.origin || !/^https?:$/.test(url.protocol)) return;
       if (url.pathname === location.pathname && url.search === location.search) return;   // âncora na mesma página
+      if (!doMenu(location.pathname) || !doMenu(url.pathname)) return;                     // fora do menu: troca normal
       ev.preventDefault();
       const ultima = sessionStorage.getItem("shogu-ultima");
       const opcoes = FRASES.filter(f => f !== ultima);
       const frase = opcoes[Math.floor(Math.random() * opcoes.length)];
-      sessionStorage.setItem("shogu-troca", frase);
+      // coluna com 11 frases; a escolhida fica no meio (posição 5) e as outras se repetem em volta
+      const resto = FRASES.filter(f => f !== frase).sort(() => Math.random() - .5);
+      const lista = Array.from({ length: 11 }, (_, i) => i === 5 ? frase : resto[(i + (i > 5 ? -1 : 0)) % resto.length]);
+      sessionStorage.setItem("shogu-troca", JSON.stringify({ l: lista, c: 5 }));
       sessionStorage.setItem("shogu-ultima", frase);
-      troca.querySelector(".troca-frase").textContent = frase;
+      window.shoguRolo(lista, 5);
+      troca.querySelector(".troca-rolo").style.setProperty("--de", Math.random() < .5 ? "4.3em" : "-4.3em");   // de baixo ou de cima
       troca.classList.add("cobre");
-      setTimeout(() => { location.href = url.href; }, 420);
+      setTimeout(() => { location.href = url.href; }, 800);
     });
     // voltar pelo navegador pode reabrir a página como estava: tira a tela
     addEventListener("pageshow", ev => { if (ev.persisted) { troca.classList.remove("cobre"); raiz.classList.remove("com-troca"); } });
