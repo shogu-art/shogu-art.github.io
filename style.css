@@ -439,3 +439,6 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 95; pointer-event
 @media (max-width: 860px) { .estudo-grade { columns: 2 140px; column-gap: 12px; } .estudo-fig { margin-bottom: 12px; } }
 .estudo-grade.estudo-poucas { columns: 2 320px; max-width: 1100px; }
 .estudo-grade.estudo-uma { columns: 1; max-width: 900px; }
+/* motion curtinho em laço (página Motion do Design): sem moldura de player */
+.arte-videos-laco { margin-top: 0; }
+.arte-laco video { aspect-ratio: 16 / 9; }

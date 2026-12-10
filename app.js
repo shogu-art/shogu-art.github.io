@@ -87,9 +87,8 @@
       const ultima = sessionStorage.getItem("shogu-ultima");
       const opcoes = FRASES.filter(f => f !== ultima);
       const frase = opcoes[Math.floor(Math.random() * opcoes.length)];
-      // coluna com 11 frases; a escolhida fica no meio (posição 5) e as outras se repetem em volta
-      const resto = FRASES.filter(f => f !== frase).sort(() => Math.random() - .5);
-      const lista = Array.from({ length: 11 }, (_, i) => i === 5 ? frase : resto[(i + (i > 5 ? -1 : 0)) % resto.length]);
+      // coluna com 11 linhas da mesma frase; a do meio (posição 5) é a que fica e cresce
+      const lista = Array(11).fill(frase);
       sessionStorage.setItem("shogu-troca", JSON.stringify({ l: lista, c: 5 }));
       sessionStorage.setItem("shogu-ultima", frase);
       window.shoguRolo(lista, 5);
