@@ -278,6 +278,8 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 95; pointer-event
 /* ---------- sobre ---------- */
 .sobre { display: grid; grid-template-columns: minmax(220px, 360px) 1fr; gap: clamp(32px, 6vw, 88px); align-items: center; }
 .sobre-foto { transform: rotate(3deg); }
+.sobre-foto { background: var(--branco); padding: 8px; box-shadow: 10px 10px 0 var(--contorno); }
+.sobre-foto img { display: block; border: 0; box-shadow: none; opacity: .7; }
 .sobre p { max-width: 36em; font-size: 18px; }
 .sobre .faixa { margin-bottom: 20px; }
 .sobre-oi { font-size: 22px !important; }
