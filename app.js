@@ -364,4 +364,125 @@
       largura = innerWidth; els.forEach(o => { o.s = escala(); }); espalha(false);
     });
   }
+  // ---------- estudos como sketchbook: monta um caderno de páginas a partir da grade do tema ----------
+  const estudo = document.querySelector(".estudo[data-caderno]");
+  if (estudo) {
+    const T = EN ? { cad: "Sketchbook", grade: "Grid", abrir: "Open →", virar: "Turn →", voltar: "← Back", capa: "Cover", fim: "End",
+                     pg: "Page", pgs: "Pages", de: "of", dica: "Click a drawing to zoom in", acabou: "End of the sketchbook." }
+                 : { cad: "Caderno", grade: "Grade", abrir: "Abrir →", virar: "Virar →", voltar: "← Voltar", capa: "Capa", fim: "Fim",
+                     pg: "Página", pgs: "Páginas", de: "de", dica: "Clique num desenho para ampliar", acabou: "Fim do caderno." };
+    const esc = x => String(x).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    // cada desenho da grade vira uma página; o rótulo é a legenda ou o título da seção
+    const PAGS = [...estudo.querySelectorAll(".estudo-fig .arte-extra")].map(b => {
+      const sec = b.closest(".estudo-secao").querySelector(".sub");
+      const cap = b.closest(".estudo-fig").querySelector("figcaption");
+      return { b, src: b.querySelector("img").getAttribute("src"), alt: b.querySelector("img").alt,
+               sec: sec ? sec.textContent : "", leg: cap ? cap.textContent : "" };
+    });
+    const n = PAGS.length;
+    const rotulo = (x, i) => {
+      const [a, ...r] = x.sec.split(":");
+      const txt = x.leg ? (x.sec ? `<b>${esc(x.sec)}</b> · ${esc(x.leg)}` : esc(x.leg)) : r.length ? `<b>${esc(a)}</b> · ${esc(r.join(":").trim())}` : `<b>${esc(x.sec)}</b>`;
+      return `<span>${txt}</span><span>${String(i + 1).padStart(2, "0")}</span>`;
+    };
+    const pag = i => `<div class="cad-pagina cad-papel"><figure style="--g:${(i % 3 - 1) * 1.2}deg"><span class="cad-fita" style="--f:${i % 2 ? 4 : -3}deg"></span>`
+      + `<img data-src="${PAGS[i].src}" alt="${esc(PAGS[i].alt)}" data-i="${i}"></figure><div class="cad-rotulo">${rotulo(PAGS[i], i)}</div></div>`;
+    const texto = estudo.querySelector(".estudo-texto");
+    const faces = [[`<div class="cad-capa"><img src="/assets/img/shg.png" alt=""><h2>${esc(estudo.dataset.capaTitulo)}</h2><p>Sketchbook · ${n} ${T.pgs.toLowerCase()}</p></div>`,
+                    `<div class="cad-guarda"><p>${texto ? esc(texto.textContent) : ""}</p><small>${T.dica}</small></div>`]];
+    for (let i = 0; i < n; i += 2) faces.push([pag(i), i + 1 < n ? pag(i + 1) : `<div class="cad-papel"></div>`]);
+    faces.push([`<div class="cad-guarda"><p>${T.acabou}</p><small>${n} ${T.pgs.toLowerCase()}</small></div>`, `<div class="cad-contracapa"></div>`]);
+
+    const caixa = document.createElement("div");
+    caixa.className = "caderno";
+    caixa.innerHTML = `<div class="caderno-janela"><div class="caderno-livro"></div></div>
+      <div class="caderno-controles"><button type="button" data-ant>${T.voltar}</button><span class="caderno-pg" aria-live="polite"></span><button type="button" data-prox>${T.abrir}</button></div>`;
+    const troca = document.createElement("div");
+    troca.className = "caderno-troca";
+    troca.innerHTML = `<button type="button" data-modo="caderno">${T.cad}</button><button type="button" data-modo="grade">${T.grade}</button>`;
+    const cabeca = estudo.querySelector(".estudo-cabeca");
+    cabeca.after(troca, caixa);
+
+    const livro = caixa.querySelector(".caderno-livro");
+    const folhas = faces.map(([f, v]) => {
+      const el = document.createElement("div");
+      el.className = "folha";
+      el.innerHTML = `<div class="face frente">${f}</div><div class="face verso">${v}</div>`;
+      livro.appendChild(el);
+      el.addEventListener("transitionend", ev => { if (ev.target === el && ev.propertyName === "transform") { delete el.dataset.girando; pilha(); } });
+      return el;
+    });
+    const total = folhas.length;
+    let atual = 0, lado = "dir";
+    const celular = () => matchMedia("(max-width: 700px)").matches;
+    const calmo = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // viradas à esquerda (a última por cima), não viradas à direita (a próxima por cima); a que gira fica acima de todas
+    function pilha() { folhas.forEach((f, i) => { if (!f.dataset.girando) f.style.zIndex = i < atual ? i + 1 : total - i; }); }
+    // só carrega as imagens das folhas perto da aberta
+    function carrega() {
+      for (let i = Math.max(0, atual - 2); i <= Math.min(total - 1, atual + 2); i++)
+        folhas[i].querySelectorAll("img[data-src]").forEach(im => { im.src = im.dataset.src; im.removeAttribute("data-src"); });
+    }
+    function vira(i, pra_frente) {
+      const f = folhas[i];
+      f.dataset.girando = "1";
+      f.style.zIndex = 500;
+      f.classList.toggle("virada", pra_frente);
+      if (calmo()) { delete f.dataset.girando; pilha(); }
+    }
+    const ant = caixa.querySelector("[data-ant]"), prox = caixa.querySelector("[data-prox]"), pg = caixa.querySelector(".caderno-pg");
+    function mostra() {
+      if (atual === 0) livro.dataset.pos = "fechado"; else if (atual === total) livro.dataset.pos = "fim"; else delete livro.dataset.pos;
+      livro.dataset.lado = lado;
+      ant.disabled = atual === 0; prox.disabled = atual === total;
+      prox.textContent = atual === 0 ? T.abrir : T.virar;
+      const esq = 2 * (atual - 1), dir = 2 * atual - 1;
+      if (atual === 0) pg.textContent = T.capa;
+      else if (atual === total) pg.textContent = T.fim;
+      else if (celular()) { const p = lado === "esq" ? esq : dir; pg.textContent = p >= 1 && p <= n ? `${T.pg} ${p} ${T.de} ${n}` : ""; }
+      else pg.textContent = esq < 1 ? `${T.pg} 1 ${T.de} ${n}` : dir > n ? `${T.pg} ${n} ${T.de} ${n}` : `${T.pgs} ${esq}–${dir} ${T.de} ${n}`;
+      carrega();
+    }
+    function frente() {
+      if (celular() && lado === "esq" && atual > 0 && atual < total) { lado = "dir"; return mostra(); }
+      if (atual >= total) return;
+      vira(atual, true); atual++; lado = "esq"; mostra();
+    }
+    function tras() {
+      if (celular() && lado === "dir" && atual > 0 && atual < total) { lado = "esq"; return mostra(); }
+      if (atual <= 0) return;
+      atual--; vira(atual, false); lado = "dir"; mostra();
+    }
+    prox.addEventListener("click", frente); ant.addEventListener("click", tras);
+    // clique no desenho abre o zoom do site (o mesmo botão da grade); no resto da página, vira
+    livro.addEventListener("click", ev => {
+      const im = ev.target.closest("img[data-i]");
+      if (im) return PAGS[+im.dataset.i].b.click();
+      const face = ev.target.closest(".face"); if (!face) return;
+      face.classList.contains("verso") ? tras() : frente();
+    });
+    addEventListener("keydown", ev => {
+      if (!estudo.classList.contains("modo-caderno") || document.querySelector("dialog[open]") || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+      if (ev.key === "ArrowRight") frente();
+      if (ev.key === "ArrowLeft") tras();
+    });
+    let x0 = null;
+    livro.addEventListener("touchstart", ev => { x0 = ev.touches[0].clientX; }, { passive: true });
+    livro.addEventListener("touchend", ev => {
+      if (x0 === null) return;
+      const dx = ev.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) (dx < 0 ? frente : tras)();
+    });
+    // caderno ou grade (a escolha fica guardada)
+    const modo = m => {
+      estudo.classList.toggle("modo-caderno", m === "caderno");
+      troca.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.modo === m));
+      try { localStorage.setItem("shogu-estudos", m); } catch (e) {}
+    };
+    troca.addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) modo(b.dataset.modo); });
+    let salvo = "caderno";
+    try { salvo = localStorage.getItem("shogu-estudos") || "caderno"; } catch (e) {}
+    modo(salvo);
+    pilha(); mostra();
+  }
 })();

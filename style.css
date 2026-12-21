@@ -487,3 +487,56 @@ span.adesivo { cursor: grab; }
   .adesivo::after { inset: 5px; }
   .mural-dica span { display: none; }
 }
+
+/* ---------- estudos como sketchbook: páginas que viram (montado pelo app.js a partir da grade) ---------- */
+.caderno-troca { display: inline-flex; margin: 0 0 18px; border: 2px solid var(--contorno); box-shadow: 3px 3px 0 var(--contorno); }
+.caderno-troca button { font: 800 12px/1 var(--texto); letter-spacing: .12em; text-transform: uppercase; padding: 10px 14px 9px; border: 0; cursor: pointer;
+  background: transparent; color: var(--tinta); }
+.caderno-troca button[aria-pressed="true"] { background: var(--tinta-vermelha); color: #f7f8f7; }
+.estudo.modo-caderno .estudo-grade, .estudo.modo-caderno .estudo-secao > .sub { display: none; }
+.estudo.modo-caderno .estudo-secao:not(:has(.arte-videos-grade)) { display: none; }
+.caderno { display: none; flex-direction: column; align-items: center; gap: 14px; margin: 8px 0 clamp(28px, 4vw, 48px); }
+.estudo.modo-caderno .caderno { display: flex; }
+.caderno-janela { --h: min(calc(100svh - 210px), 60vw, 820px); --p: calc(var(--h) / 1.32); width: calc(var(--p) * 2); height: var(--h); position: relative; }
+.caderno-livro { position: absolute; left: 0; top: 0; width: calc(var(--p) * 2); height: var(--h); perspective: 2600px; transition: transform .6s cubic-bezier(.2,0,0,1); }
+.caderno-livro[data-pos="fechado"] { transform: translateX(calc(var(--p) * -.5)); }
+.caderno-livro[data-pos="fim"] { transform: translateX(calc(var(--p) * .5)); }
+.folha { position: absolute; left: 50%; top: 0; width: var(--p); height: 100%; transform-origin: left center; transform-style: preserve-3d;
+  transition: transform .8s cubic-bezier(.45,.05,.25,1); }
+.folha.virada { transform: rotateY(-180deg); }
+.folha .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; border-radius: 0 6px 6px 0; cursor: pointer; }
+.folha .verso { transform: rotateY(180deg); border-radius: 6px 0 0 6px; }
+.folha .face > div { position: absolute; inset: 0; }
+.folha .face::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(0,0,0,.28), rgba(0,0,0,0) 9%); }
+.folha .verso::after { background: linear-gradient(270deg, rgba(0,0,0,.28), rgba(0,0,0,0) 9%); }
+.cad-papel { background-color: #efe7d4; color: #2a2724; background-image: radial-gradient(rgba(60,50,40,.18) 1px, transparent 1.3px); background-size: 18px 18px; }
+.cad-pagina { display: grid; grid-template-rows: 1fr auto; padding: 7% 8% 5%; gap: 10px; }
+.cad-pagina figure { position: relative; display: grid; place-items: center; min-height: 0; margin: 0; }
+.cad-pagina img { max-width: 100%; max-height: 100%; object-fit: contain; background: #fff; padding: 6px; box-shadow: 2px 3px 8px rgba(0,0,0,.22);
+  transform: rotate(var(--g, -1deg)); cursor: zoom-in; transition: transform .25s var(--entra); }
+.cad-pagina img:hover { transform: rotate(0deg) scale(1.02); }
+.cad-fita { position: absolute; width: 70px; height: 22px; background: rgba(227,195,138,.78); top: -6px; left: 50%; transform: translateX(-50%) rotate(var(--f, 3deg)); box-shadow: 0 1px 2px rgba(0,0,0,.15); z-index: 1; }
+.cad-rotulo { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font: 800 11px/1.25 var(--texto); letter-spacing: .08em; text-transform: uppercase; color: #6b6157; }
+.cad-rotulo b { color: #b92227; font-weight: 800; }
+.cad-capa, .cad-contracapa { background: #151617; background-image: radial-gradient(rgba(255,255,255,.05) 1px, transparent 1.4px); background-size: 6px 6px; }
+.cad-capa { color: #f5f2f0; display: grid; place-content: center; text-align: center; gap: 14px; padding: 12%; }
+.cad-capa::after { content: ""; position: absolute; top: 0; bottom: 0; right: 14%; width: 10px; background: #b92227; box-shadow: 2px 0 3px rgba(0,0,0,.4); }
+.cad-capa h2 { margin: 0; font: 400 clamp(24px, 3.2vw, 46px)/.95 var(--display); text-transform: uppercase; }
+.cad-capa p { margin: 0; font: 800 11px var(--texto); letter-spacing: .2em; text-transform: uppercase; color: #b3aead; }
+.cad-capa img { width: 46%; justify-self: center; transform: rotate(-6deg); filter: drop-shadow(3px 4px 4px rgba(0,0,0,.5)); }
+.cad-guarda { background: #b92227; display: grid; place-content: center; gap: 16px; padding: 14%; text-align: center; color: #f7f8f7; }
+.cad-guarda p { margin: 0; font: 600 clamp(13px, 1.3vw, 17px)/1.5 var(--texto); }
+.cad-guarda small { font: 800 11px var(--texto); letter-spacing: .16em; text-transform: uppercase; opacity: .85; }
+.caderno-controles { display: flex; gap: 12px; align-items: center; font: 800 12px var(--texto); letter-spacing: .12em; text-transform: uppercase; color: var(--tinta-suave); }
+.caderno-controles button { font: 800 12px var(--texto); letter-spacing: .12em; text-transform: uppercase; background: var(--tinta-vermelha); color: #f7f8f7;
+  border: 2px solid var(--contorno); box-shadow: 3px 3px 0 var(--contorno); padding: 9px 14px; cursor: pointer; }
+.caderno-controles button:disabled { opacity: .35; cursor: default; }
+.caderno-pg { min-width: 12em; text-align: center; }
+@media (max-width: 700px) {
+  .caderno-janela { --h: min(calc(100svh - 190px), 122vw); width: var(--p); overflow: hidden; }
+  .caderno-livro[data-pos], .caderno-livro[data-lado="dir"] { transform: translateX(calc(var(--p) * -1)); }
+  .caderno-livro[data-lado="esq"], .caderno-livro[data-pos="fim"] { transform: none; }
+  .cad-pagina { padding: 9% 8% 6%; }
+  .caderno-pg { min-width: 8em; }
+}
+@media (prefers-reduced-motion: reduce) { .folha, .caderno-livro { transition: none; } }
