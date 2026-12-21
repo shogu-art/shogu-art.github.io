@@ -230,4 +230,130 @@
       }
     });
   });
+  // ---------- mural de adesivos da home: espalha as artes em volta do nome; arrastar, jogar e clicar para abrir ----------
+  const mural = document.querySelector("[data-mural]");
+  if (mural) {
+    const area = mural.querySelector(".mural-adesivos");
+    const nomeEl = mural.querySelector(".mural-nome");
+    const els = [...area.querySelectorAll(".adesivo")].map(el => ({ el, x: 0, y: 0, r: 0, vx: 0, vy: 0, vr: 0, s: 1 }));
+    const celular = () => innerWidth <= 860;
+    const escala = () => celular() ? Math.max(.38, Math.min(.5, innerWidth / 820)) : Math.max(.55, Math.min(1.1, innerWidth / 1500));
+    // (x, y) = canto do adesivo já na escala; gira e escala em volta do centro (transform-origin 0 0 no CSS)
+    const tf = (o, dy = 0, dr = 0, k = 1) => {
+      const w0 = o.el.offsetWidth, h0 = o.el.offsetHeight, s = o.s * k, w = w0 * o.s, h = h0 * o.s;
+      return `translate(${o.x + w / 2}px,${o.y + h / 2 + dy}px) rotate(${o.r + dr}deg) scale(${s}) translate(${-w0 / 2}px,${-h0 / 2}px)`;
+    };
+    const desenha = o => { o.el.style.transform = tf(o); };
+    const tam = o => [o.el.offsetWidth * escala(), o.el.offsetHeight * escala()];
+
+    // posições: no computador numa elipse em volta do nome; no celular em duas faixas, acima e abaixo do nome
+    const alvos = () => {
+      const W = mural.clientWidth, H = mural.clientHeight, n = els.length;
+      const nm = nomeEl.getBoundingClientRect(), mr = mural.getBoundingClientRect();
+      const topoNome = nm.top - mr.top, baseNome = nm.bottom - mr.top;
+      return els.map((o, i) => {
+        const [w, h] = tam(o);
+        let x, y;
+        if (celular()) {
+          const cima = i % 2 === 0, k = Math.floor(i / 2), col = Math.ceil(n / 2);
+          x = (k + .5) / col * W - w / 2 + (Math.random() - .5) * 20;
+          y = cima ? Math.max(6, topoNome - h - 8 - Math.random() * 30 - (k % 2) * 34)
+                   : Math.min(H - h - 66, baseNome + 40 + Math.random() * 30 + (k % 2) * 34);
+        } else {
+          const ang = (i / n) * Math.PI * 2 + Math.random() * .5 - .25;
+          x = W / 2 + Math.cos(ang) * W * (.38 + Math.random() * .06) - w / 2;
+          y = H / 2 + Math.sin(ang) * H * (.36 + Math.random() * .06) - h / 2;
+        }
+        // no computador, empurra para fora enquanto cobrir mais que a borda do nome
+        if (!celular()) {
+          const cx = W / 2, cy = (topoNome + baseNome) / 2, nl = nm.left - mr.left, nr = nm.right - mr.left;
+          for (let k = 0; k < 30; k++) {
+            const sx = Math.max(0, Math.min(x + w, nr) - Math.max(x, nl)), sy = Math.max(0, Math.min(y + h, baseNome) - Math.max(y, topoNome));
+            if (sx * sy < w * h * .25) break;
+            const dx = (x + w / 2 - cx) * 1.6, dy = y + h / 2 - cy, d = Math.hypot(dx, dy) || 1;
+            x += dx / d * 14; y += dy / d * 14;
+          }
+        }
+        return { x: Math.min(Math.max(x, 6), W - w - 6), y: Math.min(Math.max(y, 6), H - h - 66), r: (Math.random() - .5) * 26 };
+      });
+    };
+    const espalha = animar => alvos().forEach((a, i) => {
+      const o = els[i];
+      if (animar && !calmo) { o.vx = (a.x - o.x) * .09; o.vy = (a.y - o.y) * .09; o.vr = (a.r - o.r) * .09; }
+      else { o.x = a.x; o.y = a.y; o.r = a.r; desenha(o); }
+    });
+
+    // entrada: um adesivo colado por vez, depois da abertura e da troca de página
+    let comecou = false;
+    const comeca = () => {
+      if (comecou) return; comecou = true;
+      els.forEach((o, i) => { o.s = escala(); o.el.style.zIndex = i + 1; });
+      espalha(false);
+      mural.classList.add("pronto");
+      if (calmo) return;
+      els.forEach((o, i) => o.el.animate([
+        { transform: tf(o, -40, -12, 1.25), opacity: 0 },
+        { transform: tf(o, 0, 0, .97), opacity: 1, offset: .75 },
+        { transform: tf(o), opacity: 1 }],
+        { duration: 400, delay: 200 + i * 80, easing: "cubic-bezier(0.16,1,0.3,1)", fill: "backwards" }));
+    };
+    const tenta = () => {
+      if (raiz.classList.contains("com-intro")) return;
+      setTimeout(comeca, raiz.classList.contains("com-troca") ? 900 : 0);
+    };
+    new MutationObserver(tenta).observe(raiz, { attributes: true, attributeFilter: ["class"] });
+    const imgs = [...area.querySelectorAll("img")].filter(im => !im.complete);
+    // espera as imagens e a fonte do nome (com a fonte reserva o nome tem outro tamanho)
+    Promise.all([...imgs.map(im => new Promise(ok => { im.onload = im.onerror = ok; })), document.fonts ? document.fonts.ready : 0]).then(tenta);
+
+    // arrastar e jogar: inércia, atrito e quique nas bordas; clique sem arrastar abre a arte
+    let pego = null, topoZ = 50, andou = 0, ult = null;
+    area.addEventListener("pointerdown", ev => {
+      const el = ev.target.closest(".adesivo"); if (!el || !comecou) return;
+      ev.preventDefault();
+      pego = els.find(o => o.el === el); andou = 0;
+      pego.dx = ev.clientX - pego.x; pego.dy = ev.clientY - pego.y; pego.vx = pego.vy = pego.vr = 0;
+      el.style.zIndex = ++topoZ; el.classList.add("pegando"); pego.s = escala() * 1.06; desenha(pego);
+      ult = { x: ev.clientX, y: ev.clientY, t: performance.now() };
+      el.setPointerCapture(ev.pointerId);
+    });
+    area.addEventListener("pointermove", ev => {
+      if (!pego) return;
+      const agora = performance.now(), dt = Math.max(8, agora - ult.t);
+      pego.vx = (ev.clientX - ult.x) / dt * 16; pego.vy = (ev.clientY - ult.y) / dt * 16;
+      andou += Math.abs(ev.clientX - ult.x) + Math.abs(ev.clientY - ult.y);
+      pego.x = ev.clientX - pego.dx; pego.y = ev.clientY - pego.dy; pego.r += pego.vx * .08;
+      ult = { x: ev.clientX, y: ev.clientY, t: agora }; desenha(pego); anda();
+    });
+    const solta = () => {
+      if (!pego) return;
+      pego.el.classList.remove("pegando"); pego.s = escala();
+      if (calmo) { pego.vx = pego.vy = 0; } pego.vr = pego.vx * .3; desenha(pego); pego = null; anda();
+    };
+    area.addEventListener("pointerup", solta); area.addEventListener("pointercancel", solta);
+    area.addEventListener("click", ev => { if (andou > 6) ev.preventDefault(); }, true);
+
+    // física só roda enquanto algo se mexe
+    let rodando = false;
+    const anda = () => { if (!rodando) { rodando = true; requestAnimationFrame(passo); } };
+    const passo = () => {
+      const W = mural.clientWidth, H = mural.clientHeight; let vivo = false;
+      for (const o of els) {
+        if (o === pego || Math.abs(o.vx) + Math.abs(o.vy) + Math.abs(o.vr) < .05) continue;
+        vivo = true;
+        o.x += o.vx; o.y += o.vy; o.r += o.vr; o.vx *= .92; o.vy *= .92; o.vr *= .88;
+        const [w, h] = tam(o);
+        if (o.x < -w * .3 || o.x > W - w * .7) { o.vx *= -.6; o.x = Math.min(Math.max(o.x, -w * .3), W - w * .7); }
+        if (o.y < -h * .3 || o.y > H - h * .7) { o.vy *= -.6; o.y = Math.min(Math.max(o.y, -h * .3), H - h * .7); }
+        desenha(o);
+      }
+      if (vivo || pego) requestAnimationFrame(passo); else rodando = false;
+    };
+    mural.querySelector("[data-baguncar]").addEventListener("click", () => { if (comecou) { espalha(true); anda(); } });
+    let largura = innerWidth;
+    addEventListener("resize", () => {
+      if (!comecou || innerWidth === largura) return;   // no celular a barra do navegador muda só a altura: não reespalha
+      largura = innerWidth; els.forEach(o => { o.s = escala(); }); espalha(false);
+    });
+  }
 })();

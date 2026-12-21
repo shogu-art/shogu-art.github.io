@@ -444,3 +444,42 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 95; pointer-event
 /* motion curtinho em laço (página Motion do Design): sem moldura de player */
 .arte-videos-laco { margin-top: 0; }
 .arte-laco video { aspect-ratio: 16 / 9; }
+
+/* ---------- mural de adesivos (topo da home, desde 21/12/2026) ----------
+   as artes viram adesivos com borda branca em volta do nome; dá para arrastar e jogar (app.js, "mural") */
+.mural { position: relative; overflow: hidden; height: clamp(540px, calc(100svh - 64px), 920px); display: grid; place-content: center; text-align: center;
+  background: radial-gradient(120% 90% at 50% 45%, #44484c 0%, #2b2e31 70%, #1f2124 100%); border-bottom: 3px solid var(--contorno); }
+.mural-nome { position: relative; z-index: 1; margin: 0; pointer-events: none; font: 400 clamp(56px, min(11vw, 15svh), 190px)/.86 var(--display); letter-spacing: .01em; text-shadow: 6px 6px 0 var(--contorno); }
+.mural-nome > span { display: block; }
+.mural-nome .nome-shogu { padding: 0; }
+.mural-sub { position: relative; z-index: 1; margin: 22px 0 0; pointer-events: none; font-size: clamp(12px, 1.2vw, 16px); letter-spacing: .22em; text-transform: uppercase; color: var(--tinta-suave); }
+.mural-adesivos { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.adesivo { position: absolute; left: 0; top: 0; transform-origin: 0 0; pointer-events: auto; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-user-drag: none; -webkit-tap-highlight-color: transparent;
+  background: var(--branco); padding: 7px; border-radius: 10px; will-change: transform; visibility: hidden;
+  box-shadow: 0 2px 0 rgba(0,0,0,.25), 6px 10px 18px rgba(0,0,0,.35); transition: box-shadow var(--padrao) var(--entra); }
+.mural.pronto .adesivo { visibility: visible; }
+.adesivo img { display: block; object-fit: cover; border-radius: 5px; pointer-events: none; }
+.adesivo-tag img { object-fit: contain; }
+.adesivo::after { content: ""; position: absolute; inset: 7px; border-radius: 5px; pointer-events: none; background: linear-gradient(115deg, rgba(255,255,255,.22), rgba(255,255,255,0) 38%); }
+.adesivo.pegando { cursor: grabbing; box-shadow: 0 2px 0 rgba(0,0,0,.25), 18px 28px 34px rgba(0,0,0,.45); }
+.adesivo .etiqueta { position: absolute; left: 50%; bottom: -14px; white-space: nowrap; transform: translateX(-50%) rotate(-2deg); opacity: 0;
+  background: var(--contorno); color: var(--amarelo); font: 800 11px/1 var(--texto); letter-spacing: .08em; text-transform: uppercase; padding: 6px 9px; border-radius: 3px;
+  transition: opacity var(--rapido), transform var(--padrao) var(--entra); }
+@media (hover: hover) { .adesivo:hover .etiqueta { opacity: 1; transform: translateX(-50%) rotate(-2deg) translateY(4px); } }
+.adesivo-tag { background: none; padding: 0; box-shadow: none; filter: drop-shadow(5px 8px 10px rgba(0,0,0,.4)); }
+.adesivo-tag.pegando { box-shadow: none; }
+.adesivo-tag::after { display: none; }
+.mural-dica { position: absolute; left: 50%; bottom: 22px; z-index: 3; transform: translateX(-50%); display: flex; gap: 12px; align-items: center; white-space: nowrap;
+  font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--tinta-suave); }
+.mural-baguncar { font: 800 11px var(--texto); letter-spacing: .12em; text-transform: uppercase; color: var(--branco); background: var(--tinta-vermelha);
+  border: 2px solid var(--contorno); box-shadow: 3px 3px 0 var(--contorno); padding: 7px 12px; border-radius: 4px; cursor: pointer; }
+.mural-baguncar:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--contorno); }
+.hero-sem-nome { padding-top: clamp(48px, 7vw, 88px); }
+.sem-js .mural-adesivos, html:not(.js) .mural-adesivos, html:not(.js) .mural-dica { display: none; }
+@media (max-width: 860px) {
+  .mural { height: clamp(560px, calc(100svh - 56px), 760px); }
+  .mural-nome { text-shadow: 4px 4px 0 var(--contorno); }
+  .adesivo { padding: 5px; border-radius: 8px; }
+  .adesivo::after { inset: 5px; }
+  .mural-dica span { display: none; }
+}
