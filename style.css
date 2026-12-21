@@ -466,6 +466,10 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 95; pointer-event
   background: var(--contorno); color: var(--amarelo); font: 800 11px/1 var(--texto); letter-spacing: .08em; text-transform: uppercase; padding: 6px 9px; border-radius: 3px;
   transition: opacity var(--rapido), transform var(--padrao) var(--entra); }
 @media (hover: hover) { .adesivo:hover .etiqueta { opacity: 1; transform: translateX(-50%) rotate(-2deg) translateY(4px); } }
+.adesivo-recorte { background: none; padding: 0; box-shadow: none; filter: drop-shadow(0 0 0 #fff) drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(5px 8px 9px rgba(0,0,0,.4)); }
+.adesivo-recorte::after { display: none; }
+.adesivo-recorte img { object-fit: contain; }
+span.adesivo { cursor: grab; }
 .adesivo-tag { background: none; padding: 0; box-shadow: none; filter: drop-shadow(5px 8px 10px rgba(0,0,0,.4)); }
 .adesivo-tag.pegando { box-shadow: none; }
 .adesivo-tag::after { display: none; }

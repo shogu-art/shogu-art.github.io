@@ -234,6 +234,14 @@
   const mural = document.querySelector("[data-mural]");
   if (mural) {
     const area = mural.querySelector(".mural-adesivos");
+    // sorteio: de todos os adesivos da pasta, ficam "data-quantos" por visita; só os sorteados baixam a imagem
+    const todos = [...area.querySelectorAll("[data-sorteio]")];
+    for (let i = todos.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [todos[i], todos[j]] = [todos[j], todos[i]]; }
+    const quantos = +area.dataset.quantos || 10;
+    todos.forEach((el, i) => {
+      if (i >= quantos) { el.remove(); return; }
+      const im = el.querySelector("img"); im.src = im.dataset.src;
+    });
     const nomeEl = mural.querySelector(".mural-nome");
     const els = [...area.querySelectorAll(".adesivo")].map(el => ({ el, x: 0, y: 0, r: 0, vx: 0, vy: 0, vr: 0, s: 1 }));
     const celular = () => innerWidth <= 860;
