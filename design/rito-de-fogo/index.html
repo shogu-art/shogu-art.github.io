@@ -15,6 +15,33 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css?v=30">
+<link rel="stylesheet" href="/assets/proj/proj.css">
+<style>
+@font-face{font-family:'Pirata One';font-weight:400;font-display:swap;src:url(/assets/proj/fontes/pirata-one-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Oswald';font-weight:400;font-display:swap;src:url(/assets/proj/fontes/oswald-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Oswald';font-weight:600;font-display:swap;src:url(/assets/proj/fontes/oswald-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-weight:400;font-display:swap;src:url(/assets/proj/fontes/archivo-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-weight:500;font-display:swap;src:url(/assets/proj/fontes/archivo-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-weight:700;font-display:swap;src:url(/assets/proj/fontes/archivo-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-weight:800;font-display:swap;src:url(/assets/proj/fontes/archivo-latin-800-normal.woff2) format('woff2')}
+.proj{--bg:#070201;--ink:#ffd9b0;--ti:'Pirata One',serif;--tx:Oswald,sans-serif;--bt:#ff6a1a;--btx:#070201}
+.proj #br{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;mix-blend-mode:screen}
+.proj .h{min-height:82vh;display:grid;place-items:center;padding:30px 16px;text-align:center;background:radial-gradient(circle at 50% 60%,#7a2406,#070201 65%)}
+.proj .h h1{font-size:clamp(64px,15vw,190px);background:linear-gradient(#c81d00,#ff8a1a 65%,#ffe08a);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+.proj .dis{position:relative;width:min(620px,92vw);aspect-ratio:1.45;margin:24px auto;border:0;background:none;padding:0}
+.proj .dis .c{position:absolute;left:0;top:0;height:100%;aspect-ratio:1;z-index:2;box-shadow:12px 0 30px #000}
+.proj .dis .v{position:absolute;left:3%;top:3%;height:94%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#0a0a0a 0 2px,#1c1c1c 3px 4px);transition:left .9s cubic-bezier(.16,1,.3,1)}
+.proj .dis .v img{position:absolute;inset:32%;width:36%;height:36%;border-radius:50%}
+.proj .dis.on .v{left:34%;animation:g 1.8s linear infinite}
+@keyframes g{to{transform:rotate(1turn)}}
+.proj .b{display:grid;grid-template-columns:1.1fr .9fr;gap:4px}
+.proj .b>*{height:100%}
+.proj .f{padding:76px 0}
+.proj .f h2{font-size:clamp(40px,7vw,92px);color:#ff8a1a;margin-bottom:20px}
+.proj .car{display:grid;grid-template-columns:2fr 3fr;gap:4px;align-items:start}
+@media(max-width:760px){.proj .b,.proj .car{grid-template-columns:1fr}
+}
+</style>
 <script>(function(d){var calmo=matchMedia("(prefers-reduced-motion: reduce)").matches;if(!calmo)d.classList.add("js");if(!sessionStorage.getItem("shogu-intro")&&!calmo)d.classList.add("com-intro");else if(sessionStorage.getItem("shogu-troca")&&!calmo)d.classList.add("com-troca");})(document.documentElement);</script>
 <script src="/app.js?v=30" defer></script>
 </head>
@@ -36,23 +63,19 @@
   <nav id="menu"><a href="/sobre/">Sobre</a><a href="/works/">Works</a><a href="/design/" aria-current=page>Design</a><a href="/ilustracao/">Ilustração</a><a href="/shop/">Shop</a><a href="#contato" class="topo-cta">Contato</a></nav>
 </header>
 <main>
-<article class="arte">
-    <a class="voltar" href="/design/">← Design</a>
-    <div class="arte-grade">
-      <div class="arte-midia"><button class="arte-principal" data-zoom="/assets/img/design/rito-de-fogo/g/01.jpg" data-legenda="Rito de Fogo"><img src="/assets/img/design/rito-de-fogo/01.jpg" alt="Rito de Fogo"></button><div class="arte-extras"><figure class="arte-extra-fig" style="--i:0"><button class="arte-extra" data-zoom="/assets/img/design/rito-de-fogo/g/02.jpg" data-legenda="Rito de Fogo"><img loading="lazy" src="/assets/img/design/rito-de-fogo/02.jpg" alt="Rito de Fogo, imagem 2"></button></figure><figure class="arte-extra-fig" style="--i:1"><button class="arte-extra" data-zoom="/assets/img/design/rito-de-fogo/g/03.jpg" data-legenda="Rito de Fogo"><img loading="lazy" src="/assets/img/design/rito-de-fogo/03.jpg" alt="Rito de Fogo, imagem 3"></button></figure><figure class="arte-extra-fig" style="--i:2"><button class="arte-extra" data-zoom="/assets/img/design/rito-de-fogo/g/04.jpg" data-legenda="Rito de Fogo"><img loading="lazy" src="/assets/img/design/rito-de-fogo/04.jpg" alt="Rito de Fogo, imagem 4"></button></figure><figure class="arte-extra-fig" style="--i:3"><button class="arte-extra" data-zoom="/assets/img/design/rito-de-fogo/g/05.jpg" data-legenda="Rito de Fogo"><img loading="lazy" src="/assets/img/design/rito-de-fogo/05.jpg" alt="Rito de Fogo, imagem 5"></button></figure><figure class="arte-extra-fig" style="--i:4"><button class="arte-extra" data-zoom="/assets/img/design/rito-de-fogo/g/06.jpg" data-legenda="Rito de Fogo"><img loading="lazy" src="/assets/img/design/rito-de-fogo/06.jpg" alt="Rito de Fogo, imagem 6"></button></figure><figure class="arte-extra-fig" style="--i:5"><button class="arte-extra" data-zoom="/assets/img/design/rito-de-fogo/g/07.jpg" data-legenda="Rito de Fogo"><img loading="lazy" src="/assets/img/design/rito-de-fogo/07.jpg" alt="Rito de Fogo, imagem 7"></button></figure><figure class="arte-extra-fig" style="--i:6"><button class="arte-extra" data-zoom="/assets/img/design/rito-de-fogo/08.jpg" data-legenda="Rito de Fogo"><img loading="lazy" src="/assets/img/design/rito-de-fogo/08.jpg" alt="Rito de Fogo, imagem 8"></button></figure><figure class="arte-extra-fig" style="--i:7"><button class="arte-extra" data-zoom="/assets/img/design/rito-de-fogo/09.jpg" data-legenda="Rito de Fogo"><img loading="lazy" src="/assets/img/design/rito-de-fogo/09.jpg" alt="Rito de Fogo, imagem 9"></button></figure><figure class="arte-extra-fig" style="--i:8"><button class="arte-extra" data-zoom="/assets/img/design/rito-de-fogo/g/10.jpg" data-legenda="Rito de Fogo"><img loading="lazy" src="/assets/img/design/rito-de-fogo/10.jpg" alt="Rito de Fogo, imagem 10"></button></figure><figure class="arte-extra-fig" style="--i:9"><button class="arte-extra" data-zoom="/assets/img/design/rito-de-fogo/g/11.jpg" data-legenda="Rito de Fogo"><img loading="lazy" src="/assets/img/design/rito-de-fogo/11.jpg" alt="Rito de Fogo, imagem 11"></button></figure><figure class="arte-extra-fig" style="--i:10"><button class="arte-extra" data-zoom="/assets/img/design/rito-de-fogo/g/12.jpg" data-legenda="Rito de Fogo"><img loading="lazy" src="/assets/img/design/rito-de-fogo/12.jpg" alt="Rito de Fogo, imagem 12"></button></figure><figure class="arte-extra-fig" style="--i:11"><button class="arte-extra" data-zoom="/assets/img/design/rito-de-fogo/g/13.jpg" data-legenda="Rito de Fogo"><img loading="lazy" src="/assets/img/design/rito-de-fogo/13.jpg" alt="Rito de Fogo, imagem 13"></button></figure></div></div>
-      <div class="arte-info">
-        <h1>Rito de Fogo</h1>
-        <p class="arte-meta">Ilustração, projeto fantasma · Ilustração</p>
-        <div class="arte-texto"><p>Projeto fantasma: identidade para um álbum imaginário do rapper Major RD, com clima de ritual, tons quentes, fogo e fumaça. Não é um trabalho oficial do artista.</p></div>
-        <p><a class="botao botao-linha" href="https://www.behance.net/gallery/247516357/Rito-de-Fogo-(Projeto-Fantasma)" target="_blank" rel="noopener">Ver completo no Behance</a></p>
-        <p class="arte-dica">Clique na imagem para ver em tela cheia e aproximar os detalhes.</p>
-      </div>
-    </div>
-    <nav class="arte-nav" aria-label="Outros trabalhos">
+<article class="proj proj-rito">
+<div class="alto"><a href="/design/">← Design</a><span>Rito de Fogo</span></div>
+<canvas id="br" aria-hidden="true"></canvas><section class="h"><div><h1>Rito de Fogo</h1><button class="dis" id="dv" aria-pressed="false" aria-label="Tirar o disco da capa e girar"><img class="c" src="/assets/proj/img/rito/11.webp" alt="Capa do álbum: figura de costas entre duas colunas de fogo"><span class="v"><img src="/assets/proj/img/rito/11.webp" alt=""></span></button><p class="dica" style="margin:auto">Toque na capa para o disco sair</p></div></section>
+<section class="w f"><h2>O filme</h2><div class="filme" data-v="/assets/proj/video/rito.mp4"><img src="/assets/proj/img/poster/rito.webp" alt="Quadro do filme de Rito de Fogo" loading="lazy"><button><span>Assistir ao filme do projeto</span></button></div><p style="margin-top:22px">Identidade para um álbum imaginário do rapper Major RD, com clima de ritual, tons quentes, fogo e fumaça. Projeto fantasma, sem ligação com o artista.</p></section>
+<section class="car"><button class="z " style="" data-zoom="/assets/img/design/rito-de-fogo/g/13.jpg" data-legenda="Cartaz do show" aria-label="Ampliar: Cartaz do show"><img src="/assets/proj/img/rito/13.webp" alt="Cartaz do show" loading="lazy"></button><div><button class="z " style="" data-zoom="/assets/img/design/rito-de-fogo/g/12.jpg" data-legenda="Contracapa com a lista de faixas" aria-label="Ampliar: Contracapa com a lista de faixas"><img src="/assets/proj/img/rito/12.webp" alt="Contracapa com a lista de faixas" loading="lazy"></button></div></section><section class="w f"><h2>Na rua, o cartaz acende o ponto</h2><button class="z " style="" data-zoom="/assets/img/design/rito-de-fogo/g/04.jpg" data-legenda="Cartaz aplicado num ponto de ônibus à noite" aria-label="Ampliar: Cartaz aplicado num ponto de ônibus à noite"><img src="/assets/proj/img/rito/04.webp" alt="Cartaz aplicado num ponto de ônibus à noite" loading="lazy"></button></section>
+<div class="b"><button class="z " style="" data-zoom="/assets/img/design/rito-de-fogo/g/02.jpg" data-legenda="Vinil e capa" aria-label="Ampliar: Vinil e capa"><img src="/assets/proj/img/rito/02.webp" alt="Vinil e capa" loading="lazy"></button><button class="z " style="" data-zoom="/assets/img/design/rito-de-fogo/g/03.jpg" data-legenda="Vinil e contracapa" aria-label="Ampliar: Vinil e contracapa"><img src="/assets/proj/img/rito/03.webp" alt="Vinil e contracapa" loading="lazy"></button><button class="z " style="" data-zoom="/assets/img/design/rito-de-fogo/g/06.jpg" data-legenda="CD e caixa" aria-label="Ampliar: CD e caixa"><img src="/assets/proj/img/rito/06.webp" alt="CD e caixa" loading="lazy"></button><button class="z " style="" data-zoom="/assets/img/design/rito-de-fogo/g/07.jpg" data-legenda="Contracapa do CD" aria-label="Ampliar: Contracapa do CD"><img src="/assets/proj/img/rito/07.webp" alt="Contracapa do CD" loading="lazy"></button><button class="z " style="" data-zoom="/assets/img/design/rito-de-fogo/g/05.jpg" data-legenda="Caixa de CD aberta" aria-label="Ampliar: Caixa de CD aberta"><img src="/assets/proj/img/rito/05.webp" alt="Caixa de CD aberta" loading="lazy"></button><button class="z " style="" data-zoom="/assets/img/design/rito-de-fogo/08.jpg" data-legenda="Álbum tocando no celular" aria-label="Ampliar: Álbum tocando no celular"><img src="/assets/proj/img/rito/08.webp" alt="Álbum tocando no celular" loading="lazy"></button></div><button class="z " style="aspect-ratio:16/9" data-zoom="/assets/img/design/rito-de-fogo/09.jpg" data-legenda="Padrão de CDs" aria-label="Ampliar: Padrão de CDs"><img src="/assets/proj/img/rito/09.webp" alt="Padrão de CDs" loading="lazy"></button>
+<section class="fim"><h2>Rito de Fogo</h2><p><strong>Ilustração, projeto fantasma · Ilustração</strong></p><p>Projeto fantasma: identidade para um álbum imaginário do rapper Major RD, com clima de ritual, tons quentes, fogo e fumaça. Não é um trabalho oficial do artista.</p><a class="bh" href="https://www.behance.net/gallery/247516357/Rito-de-Fogo-(Projeto-Fantasma)" target="_blank" rel="noopener">Ver completo no Behance</a><nav class="arte-nav" aria-label="Outros trabalhos">
       <a href="/design/kit-salao-dara/"><small>Anterior</small>Kit de boas-vindas Salão Dara</a>
       <a href="/design/block-party-kitchen/" class="arte-prox"><small>Próximo</small>Block Party Kitchen</a>
-    </nav>
-  </article>
+    </nav></section>
+</article>
+<script src="/assets/proj/proj.js"></script>
+<script>{dv.onclick=()=>dv.setAttribute('aria-pressed',dv.classList.toggle('on'));if(!calmo){const c=br,x=c.getContext('2d');let W,H;const t=()=>{W=c.width=innerWidth;H=c.height=innerHeight};t();addEventListener('resize',t);const p=Array.from({length:innerWidth<700?34:80},()=>({x:Math.random(),y:Math.random(),v:.0008+Math.random()*.0022,r:1+Math.random()*2.4,f:Math.random()*9}));const l=n=>{if(!document.hidden){x.clearRect(0,0,W,H);for(const q of p){q.y-=q.v;if(q.y<0)q.y=1;x.globalAlpha=q.y*(.5+.5*Math.sin(n/90+q.f));x.fillStyle=q.f>6?'#ffd27a':'#ff6a1a';x.fillRect(q.x*W+Math.sin(n/900+q.f)*20,q.y*H,q.r,q.r*1.6)}}requestAnimationFrame(l)};requestAnimationFrame(l)};new IntersectionObserver(r=>br.style.opacity=r[0].isIntersecting?1:0).observe(document.querySelector('.proj'))}</script>
 <section id="contato" class="contato">
   <div class="contato-texto">
     <h2 class="contato-titulo">Bora fazer <span class="amarelo">um projeto?</span></h2>

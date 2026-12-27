@@ -15,6 +15,41 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css?v=30">
+<link rel="stylesheet" href="/assets/proj/proj.css">
+<style>
+@font-face{font-family:'Shippori Mincho B1';font-weight:500;font-display:swap;src:url(/assets/proj/fontes/shippori-mincho-b1-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Jost';font-weight:300;font-display:swap;src:url(/assets/proj/fontes/jost-latin-300-normal.woff2) format('woff2')}
+@font-face{font-family:'Jost';font-weight:400;font-display:swap;src:url(/assets/proj/fontes/jost-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Jost';font-weight:500;font-display:swap;src:url(/assets/proj/fontes/jost-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-weight:400;font-display:swap;src:url(/assets/proj/fontes/archivo-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-weight:500;font-display:swap;src:url(/assets/proj/fontes/archivo-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-weight:700;font-display:swap;src:url(/assets/proj/fontes/archivo-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-weight:800;font-display:swap;src:url(/assets/proj/fontes/archivo-latin-800-normal.woff2) format('woff2')}
+.proj{--bg:#fbfaf7;--ink:#0c0b0a;--ti:'Shippori Mincho B1',serif;--tx:Jost,sans-serif;--bt:#c4a32c;--btx:#0c0b0a;--pw:500}
+.proj .h{display:grid;grid-template-columns:1fr auto;gap:30px;min-height:80vh;align-items:center;padding:40px 0}
+.proj .en{position:relative;width:min(480px,82vw);aspect-ratio:1;margin:auto}
+.proj .en svg{position:absolute;inset:0;width:100%;height:100%}
+.proj .en circle{fill:none;stroke:#c4a32c;stroke-width:232;stroke-dasharray:730;stroke-dashoffset:730;animation:e 1.5s cubic-bezier(.2,0,0,1) .2s forwards;transform:rotate(-120deg);transform-origin:center}
+@keyframes e{to{stroke-dashoffset:0}}
+.proj .en img{position:absolute;left:4%;top:7%;width:94%;animation:w 1.1s linear 1.3s both}
+@keyframes w{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.proj .vt{writing-mode:vertical-rl;font:500 clamp(30px,4.6vw,58px)/1.3 var(--ti);max-height:70vh}
+.proj .es{background:#0c0b0a;color:#f3f1ec;padding:56px 0 40px}
+.proj .es h2{font-size:clamp(28px,4.4vw,54px)}
+.proj .li{display:flex;gap:40px;overflow-x:auto;scroll-snap-type:x mandatory;padding:36px max(16px,8vw)}
+.proj .li figure{margin:0;flex:none;width:min(74vw,440px);scroll-snap-align:center;text-align:center}
+.proj .li .z{border-radius:50%;aspect-ratio:1;overflow:hidden;border:9px solid #a8201d;outline:14px solid #f3f1ec;outline-offset:-1px;margin:14px;width:calc(100% - 28px)}
+.proj .li figcaption{padding-top:26px}
+.proj .se{display:flex;gap:10px;padding:0 max(16px,8vw)}
+.proj .se button{background:#c4a32c;color:#0c0b0a;border:0;padding:13px 20px;font-weight:500}
+.proj .cx{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px;padding:80px 0}
+.proj .cx h2,.proj .f h2{font-size:clamp(30px,4.6vw,58px);margin-bottom:18px}
+.proj .f{padding:0 0 80px}
+@media(max-width:760px){.proj .h,.proj .cx{grid-template-columns:minmax(0,1fr)}
+.proj .h{min-height:0}
+.proj .vt{writing-mode:horizontal-tb}
+}
+</style>
 <script>(function(d){var calmo=matchMedia("(prefers-reduced-motion: reduce)").matches;if(!calmo)d.classList.add("js");if(!sessionStorage.getItem("shogu-intro")&&!calmo)d.classList.add("com-intro");else if(sessionStorage.getItem("shogu-troca")&&!calmo)d.classList.add("com-troca");})(document.documentElement);</script>
 <script src="/app.js?v=30" defer></script>
 </head>
@@ -36,23 +71,19 @@
   <nav id="menu"><a href="/sobre/">Sobre</a><a href="/works/">Works</a><a href="/design/" aria-current=page>Design</a><a href="/ilustracao/">Ilustração</a><a href="/shop/">Shop</a><a href="#contato" class="topo-cta">Contato</a></nav>
 </header>
 <main>
-<article class="arte">
-    <a class="voltar" href="/design/">← Design</a>
-    <div class="arte-grade">
-      <div class="arte-midia"><button class="arte-principal" data-zoom="/assets/img/design/yorokobi-sushi/g/01.jpg" data-legenda="Yorokobi Sushi"><img src="/assets/img/design/yorokobi-sushi/01.jpg" alt="Yorokobi Sushi"></button><div class="arte-extras"><figure class="arte-extra-fig" style="--i:0"><button class="arte-extra" data-zoom="/assets/img/design/yorokobi-sushi/g/02.jpg" data-legenda="Yorokobi Sushi"><img loading="lazy" src="/assets/img/design/yorokobi-sushi/02.jpg" alt="Yorokobi Sushi, imagem 2"></button></figure><figure class="arte-extra-fig" style="--i:1"><button class="arte-extra" data-zoom="/assets/img/design/yorokobi-sushi/g/03.jpg" data-legenda="Yorokobi Sushi"><img loading="lazy" src="/assets/img/design/yorokobi-sushi/03.jpg" alt="Yorokobi Sushi, imagem 3"></button></figure><figure class="arte-extra-fig" style="--i:2"><button class="arte-extra" data-zoom="/assets/img/design/yorokobi-sushi/g/04.jpg" data-legenda="Yorokobi Sushi"><img loading="lazy" src="/assets/img/design/yorokobi-sushi/04.jpg" alt="Yorokobi Sushi, imagem 4"></button></figure><figure class="arte-extra-fig" style="--i:3"><button class="arte-extra" data-zoom="/assets/img/design/yorokobi-sushi/g/05.jpg" data-legenda="Yorokobi Sushi"><img loading="lazy" src="/assets/img/design/yorokobi-sushi/05.jpg" alt="Yorokobi Sushi, imagem 5"></button></figure><figure class="arte-extra-fig" style="--i:4"><button class="arte-extra" data-zoom="/assets/img/design/yorokobi-sushi/g/06.jpg" data-legenda="Yorokobi Sushi"><img loading="lazy" src="/assets/img/design/yorokobi-sushi/06.jpg" alt="Yorokobi Sushi, imagem 6"></button></figure><figure class="arte-extra-fig" style="--i:5"><button class="arte-extra" data-zoom="/assets/img/design/yorokobi-sushi/g/07.jpg" data-legenda="Yorokobi Sushi"><img loading="lazy" src="/assets/img/design/yorokobi-sushi/07.jpg" alt="Yorokobi Sushi, imagem 7"></button></figure></div></div>
-      <div class="arte-info">
-        <h1>Yorokobi Sushi</h1>
-        <p class="arte-meta">Mockups · Identidade · 2022</p>
-        <div class="arte-texto"><p>Identidade para o Yorokobi Sushi: um monograma “YK” feito a pincel sobre um círculo dourado, com preto e dourado como base. A marca aparece em embalagens, sacola, papel de seda, caderno e na página inicial do site.</p></div>
-        <p><a class="botao botao-linha" href="https://www.behance.net/gallery/155971141/Mockups-para-Yorokobi-Sushi" target="_blank" rel="noopener">Ver completo no Behance</a></p>
-        <p class="arte-dica">Clique na imagem para ver em tela cheia e aproximar os detalhes.</p>
-      </div>
-    </div>
-    <nav class="arte-nav" aria-label="Outros trabalhos">
+<article class="proj proj-yoro">
+<div class="alto"><a href="/design/">← Design</a><span>Yorokobi Sushi</span></div>
+<section class="w h"><div class="en"><svg viewBox="0 0 464 464" aria-hidden="true"><circle cx="232" cy="232" r="116"/></svg><img src="/assets/proj/img/yoro/traco.webp" alt="Monograma YK a pincel sobre círculo dourado"></div><h1 class="vt">Yorokobi, alegria em japonês</h1></section>
+<section class="es"><div class="w"><h2>Um prato por vez</h2></div><div class="li" id="li" tabindex="0"><figure><button class="z " style="" data-zoom="/assets/img/design/yorokobi-sushi/g/02.jpg" data-legenda="Embalagem do combinado e hashi" aria-label="Ampliar: Embalagem do combinado e hashi"><img src="/assets/proj/img/yoro/02.webp" alt="Embalagem do combinado e hashi" loading="lazy"></button><figcaption>A cinta fecha o combinado</figcaption></figure><figure><button class="z " style="" data-zoom="/assets/img/design/yorokobi-sushi/g/04.jpg" data-legenda="Caixa preta com monograma dourado" aria-label="Ampliar: Caixa preta com monograma dourado"><img src="/assets/proj/img/yoro/04.webp" alt="Caixa preta com monograma dourado" loading="lazy"></button><figcaption>Caixa preta, traço dourado</figcaption></figure><figure><button class="z " style="" data-zoom="/assets/img/design/yorokobi-sushi/g/06.jpg" data-legenda="Sacola de papel pardo" aria-label="Ampliar: Sacola de papel pardo"><img src="/assets/proj/img/yoro/06.webp" alt="Sacola de papel pardo" loading="lazy"></button><figcaption>Na sacola, o círculo fica vermelho</figcaption></figure><figure><button class="z " style="" data-zoom="/assets/img/design/yorokobi-sushi/g/05.jpg" data-legenda="Papel de seda com etiqueta" aria-label="Ampliar: Papel de seda com etiqueta"><img src="/assets/proj/img/yoro/05.webp" alt="Papel de seda com etiqueta" loading="lazy"></button><figcaption>O nome vira estampa no papel de seda</figcaption></figure><figure><button class="z " style="" data-zoom="/assets/img/design/yorokobi-sushi/g/03.jpg" data-legenda="Caderno com ilustrações" aria-label="Ampliar: Caderno com ilustrações"><img src="/assets/proj/img/yoro/03.webp" alt="Caderno com ilustrações" loading="lazy"></button><figcaption>Caderno com sushi em linha branca</figcaption></figure></div><div class="se"><button id="a">Anterior</button><button id="p">Próximo</button></div></section>
+<section class="w cx"><div class="gira" data-src="/assets/proj/img/3d/caixa.webp" aria-label="Caixa Yorokobi em 3D. Arraste ou use as setas para girar" style="width:460px;aspect-ratio:460/400;margin:auto"></div><div><h2>Duas pinceladas resolvem a marca</h2><p>O Y e o K saem num gesto só e pousam no círculo. Em preto e dourado, o desenho funciona do selo de papel até a tampa da caixa.</p></div></section>
+<section class="w f"><h2>O filme</h2><div class="filme" data-v="/assets/proj/video/yoro.mp4"><img src="/assets/proj/img/poster/yoro.webp" alt="Quadro do filme de Yorokobi Sushi" loading="lazy"><button><span>Assistir ao filme do projeto</span></button></div></section><button class="z " style="aspect-ratio:16/9" data-zoom="/assets/img/design/yorokobi-sushi/g/01.jpg" data-legenda="Logo sobre folhas de bambu" aria-label="Ampliar: Logo sobre folhas de bambu"><img src="/assets/proj/img/yoro/01.webp" alt="Logo sobre folhas de bambu" loading="lazy"></button><button class="z " style="aspect-ratio:16/9" data-zoom="/assets/img/design/yorokobi-sushi/g/07.jpg" data-legenda="Página inicial do site Yorokobi" aria-label="Ampliar: Página inicial do site Yorokobi"><img src="/assets/proj/img/yoro/07.webp" alt="Página inicial do site Yorokobi" loading="lazy"></button>
+<section class="fim"><h2>Yorokobi Sushi</h2><p><strong>Mockups · Identidade · 2022</strong></p><p>Identidade para o Yorokobi Sushi: um monograma “YK” feito a pincel sobre um círculo dourado, com preto e dourado como base. A marca aparece em embalagens, sacola, papel de seda, caderno e na página inicial do site.</p><a class="bh" href="https://www.behance.net/gallery/155971141/Mockups-para-Yorokobi-Sushi" target="_blank" rel="noopener">Ver completo no Behance</a><nav class="arte-nav" aria-label="Outros trabalhos">
       <a href="/design/projeto-integrado-uscs-3/"><small>Anterior</small>Projeto Integrado USCS</a>
       <a href="/design/construtora-arquitetural/" class="arte-prox"><small>Próximo</small>Construtora Arquitetural</a>
-    </nav>
-  </article>
+    </nav></section>
+</article>
+<script src="/assets/proj/proj.js"></script>
+<script>{const an=d=>li.scrollBy({left:d*li.querySelector('figure').offsetWidth*1.1,behavior:calmo?'auto':'smooth'});a.onclick=()=>an(-1);p.onclick=()=>an(1)}</script>
 <section id="contato" class="contato">
   <div class="contato-texto">
     <h2 class="contato-titulo">Bora fazer <span class="amarelo">um projeto?</span></h2>

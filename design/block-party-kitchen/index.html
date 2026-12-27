@@ -15,6 +15,37 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css?v=30">
+<link rel="stylesheet" href="/assets/proj/proj.css">
+<style>
+@font-face{font-family:'Lobster';font-weight:400;font-display:swap;src:url(/assets/proj/fontes/lobster-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Montserrat';font-weight:500;font-display:swap;src:url(/assets/proj/fontes/montserrat-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Montserrat';font-weight:700;font-display:swap;src:url(/assets/proj/fontes/montserrat-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Montserrat';font-weight:800;font-display:swap;src:url(/assets/proj/fontes/montserrat-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-weight:400;font-display:swap;src:url(/assets/proj/fontes/archivo-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-weight:500;font-display:swap;src:url(/assets/proj/fontes/archivo-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-weight:700;font-display:swap;src:url(/assets/proj/fontes/archivo-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-weight:800;font-display:swap;src:url(/assets/proj/fontes/archivo-latin-800-normal.woff2) format('woff2')}
+.proj{--bg:#f0b323;--ink:#1b1413;--ti:Lobster,cursive;--tx:Montserrat,sans-serif;--bt:#b3241c;--btx:#fff}
+.proj .bd{height:66px;background:conic-gradient(from -29deg at 50% 100%,#b3241c 58deg,transparent 0) 0 0/76px 66px}
+.proj .bd.b{background:conic-gradient(from -29deg at 50% 100%,#1b1413 58deg,transparent 0) 38px 0/152px 66px,conic-gradient(from -29deg at 50% 100%,#fff 58deg,transparent 0) 114px 0/152px 66px}
+.proj .h{text-align:center;padding:10px 16px 60px;overflow:hidden}
+.proj .h h1{font-size:clamp(46px,10vw,140px);transform:rotate(-4deg);color:#b3241c;margin:20px 0}
+.proj .h .gira{margin:auto}
+.proj .h p{margin:18px auto}
+.proj .me{background:repeating-linear-gradient(90deg,rgba(179,36,28,.55) 0 60px,transparent 0 120px),repeating-linear-gradient(rgba(179,36,28,.55) 0 60px,transparent 0 120px),#fff;padding:80px 0}
+.proj .pr{display:grid;grid-template-columns:repeat(12,1fr);gap:26px}
+.proj .pr .z{background:#fff;padding:12px 12px 0;box-shadow:0 10px 24px rgba(60,10,5,.35);transition:transform .25s cubic-bezier(.16,1,.3,1)}
+.proj .pr .z:hover{transform:rotate(0) scale(1.03)!important}
+.proj .pr span{display:block;font:400 26px/1.2 var(--ti);padding:12px 4px 16px;color:#b3241c}
+.proj .pr .z img{height:auto}
+.proj .f{background:#b3241c;color:#fff6e4;padding:80px 0}
+.proj .f h2{font-size:clamp(38px,6vw,84px);transform:rotate(-2deg);margin-bottom:30px}
+@media(max-width:760px){.proj .pr{grid-template-columns:repeat(2,1fr);gap:16px}
+.proj .pr .z{grid-column:span 2!important}
+.proj .pr .m{grid-column:span 1!important}
+.proj .pr span{font-size:20px}
+}
+</style>
 <script>(function(d){var calmo=matchMedia("(prefers-reduced-motion: reduce)").matches;if(!calmo)d.classList.add("js");if(!sessionStorage.getItem("shogu-intro")&&!calmo)d.classList.add("com-intro");else if(sessionStorage.getItem("shogu-troca")&&!calmo)d.classList.add("com-troca");})(document.documentElement);</script>
 <script src="/app.js?v=30" defer></script>
 </head>
@@ -36,23 +67,18 @@
   <nav id="menu"><a href="/sobre/">Sobre</a><a href="/works/">Works</a><a href="/design/" aria-current=page>Design</a><a href="/ilustracao/">Ilustração</a><a href="/shop/">Shop</a><a href="#contato" class="topo-cta">Contato</a></nav>
 </header>
 <main>
-<article class="arte">
-    <a class="voltar" href="/design/">← Design</a>
-    <div class="arte-grade">
-      <div class="arte-midia"><button class="arte-principal" data-zoom="/assets/img/design/block-party-kitchen/01.jpg" data-legenda="Block Party Kitchen"><img src="/assets/img/design/block-party-kitchen/01.jpg" alt="Block Party Kitchen"></button><div class="arte-extras"><figure class="arte-extra-fig" style="--i:0"><button class="arte-extra" data-zoom="/assets/img/design/block-party-kitchen/g/02.jpg" data-legenda="Block Party Kitchen"><img loading="lazy" src="/assets/img/design/block-party-kitchen/02.jpg" alt="Block Party Kitchen, imagem 2"></button></figure><figure class="arte-extra-fig" style="--i:1"><button class="arte-extra" data-zoom="/assets/img/design/block-party-kitchen/g/03.jpg" data-legenda="Block Party Kitchen"><img loading="lazy" src="/assets/img/design/block-party-kitchen/03.jpg" alt="Block Party Kitchen, imagem 3"></button></figure><figure class="arte-extra-fig" style="--i:2"><button class="arte-extra" data-zoom="/assets/img/design/block-party-kitchen/g/04.jpg" data-legenda="Block Party Kitchen"><img loading="lazy" src="/assets/img/design/block-party-kitchen/04.jpg" alt="Block Party Kitchen, imagem 4"></button></figure><figure class="arte-extra-fig" style="--i:3"><button class="arte-extra" data-zoom="/assets/img/design/block-party-kitchen/g/05.jpg" data-legenda="Block Party Kitchen"><img loading="lazy" src="/assets/img/design/block-party-kitchen/05.jpg" alt="Block Party Kitchen, imagem 5"></button></figure><figure class="arte-extra-fig" style="--i:4"><button class="arte-extra" data-zoom="/assets/img/design/block-party-kitchen/g/06.jpg" data-legenda="Block Party Kitchen"><img loading="lazy" src="/assets/img/design/block-party-kitchen/06.jpg" alt="Block Party Kitchen, imagem 6"></button></figure><figure class="arte-extra-fig" style="--i:5"><button class="arte-extra" data-zoom="/assets/img/design/block-party-kitchen/g/07.jpg" data-legenda="Block Party Kitchen"><img loading="lazy" src="/assets/img/design/block-party-kitchen/07.jpg" alt="Block Party Kitchen, imagem 7"></button></figure></div></div>
-      <div class="arte-info">
-        <h1>Block Party Kitchen</h1>
-        <p class="arte-meta">Identidade visual: Jeremy · Identidade</p>
-        <div class="arte-texto"><p>Identidade para a Block Party Kitchens, uma cozinha de comida para levar: o logo é um selo circular com uma panela fervendo, em vermelho e amarelo. A marca aparece aplicada em avental, sacola, embalagens, adesivos e boné, sempre com o recado “Enjoy your meal!”.</p></div>
-        <p><a class="botao botao-linha" href="https://www.behance.net/gallery/247611843/Block-Party-Kitchen-Jeremy" target="_blank" rel="noopener">Ver completo no Behance</a></p>
-        <p class="arte-dica">Clique na imagem para ver em tela cheia e aproximar os detalhes.</p>
-      </div>
-    </div>
-    <nav class="arte-nav" aria-label="Outros trabalhos">
+<article class="proj proj-block">
+<div class="alto"><a href="/design/">← Design</a><span>Block Party Kitchens</span></div>
+<section class="h"><div class="bd"></div><h1>A festa do bairro cabe na panela</h1><div class="gira" data-src="/assets/proj/img/3d/selo.webp" aria-label="Selo Block Party Kitchens em 3D. Arraste ou use as setas para girar" style="width:340px;aspect-ratio:340/340;"></div><p>Identidade para uma cozinha de comida para levar. O logo é um selo redondo com a panela fervendo, em vermelho e amarelo.</p></section>
+<section class="me"><div class="w pr"><button class="z " style="grid-column:span 7;transform:rotate(-2deg)" data-zoom="/assets/img/design/block-party-kitchen/g/07.jpg" data-legenda="Marmita branca com o recado Enjoy your meal" aria-label="Ampliar: Marmita branca com o recado Enjoy your meal"><img src="/assets/proj/img/block/07.webp" alt="Marmita branca com o recado Enjoy your meal" loading="lazy"><span>A marmita deseja bom apetite</span></button><button class="z m" style="grid-column:span 5;transform:rotate(2deg)" data-zoom="/assets/img/design/block-party-kitchen/g/02.jpg" data-legenda="Avental de chef" aria-label="Ampliar: Avental de chef"><img src="/assets/proj/img/block/02.webp" alt="Avental de chef" loading="lazy"><span>Avental da casa</span></button><button class="z m" style="grid-column:span 5;transform:rotate(1.5deg)" data-zoom="/assets/img/design/block-party-kitchen/g/03.jpg" data-legenda="Sacola de papel com o logo" aria-label="Ampliar: Sacola de papel com o logo"><img src="/assets/proj/img/block/03.webp" alt="Sacola de papel com o logo" loading="lazy"><span>Sacola para viagem</span></button><button class="z " style="grid-column:span 7;transform:rotate(-1.5deg)" data-zoom="/assets/img/design/block-party-kitchen/g/04.jpg" data-legenda="Salada em pote transparente com etiqueta" aria-label="Ampliar: Salada em pote transparente com etiqueta"><img src="/assets/proj/img/block/04.webp" alt="Salada em pote transparente com etiqueta" loading="lazy"><span>No pote, a comida é o fundo</span></button><button class="z " style="grid-column:span 7;transform:rotate(1deg)" data-zoom="/assets/img/design/block-party-kitchen/g/05.jpg" data-legenda="Dois adesivos redondos" aria-label="Ampliar: Dois adesivos redondos"><img src="/assets/proj/img/block/05.webp" alt="Dois adesivos redondos" loading="lazy"><span>Adesivo que fecha tudo</span></button><button class="z " style="grid-column:span 5;transform:rotate(-2.5deg)" data-zoom="/assets/img/design/block-party-kitchen/g/06.jpg" data-legenda="Boné preto com o selo" aria-label="Ampliar: Boné preto com o selo"><img src="/assets/proj/img/block/06.webp" alt="Boné preto com o selo" loading="lazy"><span>Boné da equipe</span></button></div></section>
+<section class="f"><div class="w"><h2>Dá o play na festa</h2><div class="filme" data-v="/assets/proj/video/block.mp4"><img src="/assets/proj/img/poster/block.webp" alt="Quadro do filme de Block Party Kitchens" loading="lazy"><button><span>Assistir ao filme do projeto</span></button></div></div></section><div style="background:#b3241c"><div class="bd b" style="transform:none"></div></div>
+<section class="fim"><h2>Block Party Kitchens</h2><p><strong>Identidade visual: Jeremy · Identidade</strong></p><p>Identidade para a Block Party Kitchens, uma cozinha de comida para levar: o logo é um selo circular com uma panela fervendo, em vermelho e amarelo. A marca aparece aplicada em avental, sacola, embalagens, adesivos e boné, sempre com o recado “Enjoy your meal!”.</p><a class="bh" href="https://www.behance.net/gallery/247611843/Block-Party-Kitchen-Jeremy" target="_blank" rel="noopener">Ver completo no Behance</a><nav class="arte-nav" aria-label="Outros trabalhos">
       <a href="/design/rito-de-fogo/"><small>Anterior</small>Rito de Fogo</a>
       <a href="/design/animacao-de-apresentacao/" class="arte-prox"><small>Próximo</small>Animação de apresentação</a>
-    </nav>
-  </article>
+    </nav></section>
+</article>
+<script src="/assets/proj/proj.js"></script>
+<script>{}</script>
 <section id="contato" class="contato">
   <div class="contato-texto">
     <h2 class="contato-titulo">Bora fazer <span class="amarelo">um projeto?</span></h2>

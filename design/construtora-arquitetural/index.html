@@ -15,6 +15,29 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css?v=30">
+<link rel="stylesheet" href="/assets/proj/proj.css">
+<style>
+@font-face{font-family:'Space Mono';font-weight:400;font-display:swap;src:url(/assets/proj/fontes/space-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Space Mono';font-weight:700;font-display:swap;src:url(/assets/proj/fontes/space-mono-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-weight:400;font-display:swap;src:url(/assets/proj/fontes/archivo-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-weight:500;font-display:swap;src:url(/assets/proj/fontes/archivo-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-weight:700;font-display:swap;src:url(/assets/proj/fontes/archivo-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-weight:800;font-display:swap;src:url(/assets/proj/fontes/archivo-latin-800-normal.woff2) format('woff2')}
+.proj{--bg:#123c2a;--ink:#e6e8e3;--ti:Archivo,sans-serif;--pw:800;--bt:#e6e8e3;--btx:#123c2a}
+.proj{background-image:linear-gradient(rgba(191,227,200,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(191,227,200,.13) 1px,transparent 1px);background-size:40px 40px}
+.proj .h{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center;min-height:76vh;padding:40px 0}
+.proj .h h1{font-size:clamp(40px,6.4vw,92px)}
+.proj .cota{position:relative;padding:0 0 46px 46px;width:min(466px,100%);margin:auto}
+.proj .cota::before{content:'';position:absolute;left:16px;top:0;bottom:46px;border-left:2px solid #bfe3c8;border-block:2px solid #bfe3c8;width:14px}
+.proj .cota::after{content:'';position:absolute;bottom:14px;left:46px;right:0;border-bottom:2px solid #bfe3c8;border-inline:2px solid #bfe3c8;height:14px}
+.proj .pr{border:2px solid #bfe3c8;margin-bottom:44px;background:#123c2a}
+.proj .pr header{display:grid;grid-template-columns:1fr auto;gap:16px;padding:22px 24px;border-bottom:2px solid #bfe3c8;align-items:end}
+.proj .pr h2{font-size:clamp(24px,3.6vw,46px)}
+.proj .pr header span{font:400 15px/1.3 'Space Mono',monospace;color:#bfe3c8}
+@media(max-width:760px){.proj .h{grid-template-columns:minmax(0,1fr);min-height:0}
+.proj .pr header{grid-template-columns:1fr;padding:16px}
+}
+</style>
 <script>(function(d){var calmo=matchMedia("(prefers-reduced-motion: reduce)").matches;if(!calmo)d.classList.add("js");if(!sessionStorage.getItem("shogu-intro")&&!calmo)d.classList.add("com-intro");else if(sessionStorage.getItem("shogu-troca")&&!calmo)d.classList.add("com-troca");})(document.documentElement);</script>
 <script src="/app.js?v=30" defer></script>
 </head>
@@ -36,23 +59,17 @@
   <nav id="menu"><a href="/sobre/">Sobre</a><a href="/works/">Works</a><a href="/design/" aria-current=page>Design</a><a href="/ilustracao/">Ilustração</a><a href="/shop/">Shop</a><a href="#contato" class="topo-cta">Contato</a></nav>
 </header>
 <main>
-<article class="arte">
-    <a class="voltar" href="/design/">← Design</a>
-    <div class="arte-grade">
-      <div class="arte-midia"><button class="arte-principal" data-zoom="/assets/img/design/construtora-arquitetural/g/01.jpg" data-legenda="Construtora Arquitetural"><img src="/assets/img/design/construtora-arquitetural/01.jpg" alt="Construtora Arquitetural"></button><div class="arte-extras"><figure class="arte-extra-fig" style="--i:0"><button class="arte-extra" data-zoom="/assets/img/design/construtora-arquitetural/g/02.jpg" data-legenda="Construtora Arquitetural"><img loading="lazy" src="/assets/img/design/construtora-arquitetural/02.jpg" alt="Construtora Arquitetural, imagem 2"></button></figure><figure class="arte-extra-fig" style="--i:1"><button class="arte-extra" data-zoom="/assets/img/design/construtora-arquitetural/g/03.jpg" data-legenda="Construtora Arquitetural"><img loading="lazy" src="/assets/img/design/construtora-arquitetural/03.jpg" alt="Construtora Arquitetural, imagem 3"></button></figure><figure class="arte-extra-fig" style="--i:2"><button class="arte-extra" data-zoom="/assets/img/design/construtora-arquitetural/g/04.jpg" data-legenda="Construtora Arquitetural"><img loading="lazy" src="/assets/img/design/construtora-arquitetural/04.jpg" alt="Construtora Arquitetural, imagem 4"></button></figure></div></div>
-      <div class="arte-info">
-        <h1>Construtora Arquitetural</h1>
-        <p class="arte-meta">Mockups · Identidade · 2022</p>
-        <div class="arte-texto"><p>Identidade para a Construtora Arquitetural: um monograma geométrico em verde, aplicado em papelaria, crachá, capacetes de obra e um estande de feira.</p></div>
-        <p><a class="botao botao-linha" href="https://www.behance.net/gallery/155806621/Mockups-Construtora-Arquitetural" target="_blank" rel="noopener">Ver completo no Behance</a></p>
-        <p class="arte-dica">Clique na imagem para ver em tela cheia e aproximar os detalhes.</p>
-      </div>
-    </div>
-    <nav class="arte-nav" aria-label="Outros trabalhos">
+<article class="proj proj-constru">
+<div class="alto"><a href="/design/">← Design</a><span>Construtora Arquitetural</span></div>
+<section class="w h"><div><h1>Do papel ao canteiro</h1><p style="margin-top:22px">Identidade para a Construtora Arquitetural, de 2022. O A e o C se apoiam um no outro como duas vigas, e a diagonal roxa trava a estrutura.</p></div><div class="cota"><div class="gira" data-src="/assets/proj/img/3d/mono.webp" aria-label="Monograma AC em 3D. Arraste ou use as setas para girar" style="width:420px;aspect-ratio:420/315;"></div></div></section>
+<div class="w"><section class="pr"><header><h2>A diagonal do monograma organiza o papel</h2><span>Papelaria</span></header><button class="z " style="" data-zoom="/assets/img/design/construtora-arquitetural/g/01.jpg" data-legenda="Papel timbrado, envelope e cartão" aria-label="Ampliar: Papel timbrado, envelope e cartão"><img src="/assets/proj/img/constru/01.webp" alt="Papel timbrado, envelope e cartão" loading="lazy"></button></section><section class="pr"><header><h2>No capacete, a marca se lê de longe</h2><span>Obra</span></header><button class="z " style="" data-zoom="/assets/img/design/construtora-arquitetural/g/03.jpg" data-legenda="Dois capacetes brancos com a marca" aria-label="Ampliar: Dois capacetes brancos com a marca"><img src="/assets/proj/img/constru/03.webp" alt="Dois capacetes brancos com a marca" loading="lazy"></button></section><section class="pr"><header><h2>O verde separa a foto do nome</h2><span>Crachá</span></header><button class="z " style="" data-zoom="/assets/img/design/construtora-arquitetural/g/02.jpg" data-legenda="Crachá com cordão" aria-label="Ampliar: Crachá com cordão"><img src="/assets/proj/img/constru/02.webp" alt="Crachá com cordão" loading="lazy"></button></section><section class="pr"><header><h2>Em parede inteira, o traço vira fachada</h2><span>Feira</span></header><button class="z " style="" data-zoom="/assets/img/design/construtora-arquitetural/g/04.jpg" data-legenda="Estande com o monograma gigante" aria-label="Ampliar: Estande com o monograma gigante"><img src="/assets/proj/img/constru/04.webp" alt="Estande com o monograma gigante" loading="lazy"></button></section><section class="pr"><header><h2>O filme da obra</h2><span>Vídeo</span></header><div class="filme" data-v="/assets/proj/video/constru.mp4"><img src="/assets/proj/img/poster/constru.webp" alt="Quadro do filme de Construtora Arquitetural" loading="lazy"><button><span>Assistir ao filme do projeto</span></button></div></section></div>
+<section class="fim"><h2>Construtora Arquitetural</h2><p><strong>Mockups · Identidade · 2022</strong></p><p>Identidade para a Construtora Arquitetural: um monograma geométrico em verde, aplicado em papelaria, crachá, capacetes de obra e um estande de feira.</p><a class="bh" href="https://www.behance.net/gallery/155806621/Mockups-Construtora-Arquitetural" target="_blank" rel="noopener">Ver completo no Behance</a><nav class="arte-nav" aria-label="Outros trabalhos">
       <a href="/design/yorokobi-sushi/"><small>Anterior</small>Yorokobi Sushi</a>
       <a href="/design/pet-mais-saudavel/" class="arte-prox"><small>Próximo</small>Pet + Saudável</a>
-    </nav>
-  </article>
+    </nav></section>
+</article>
+<script src="/assets/proj/proj.js"></script>
+<script>{}</script>
 <section id="contato" class="contato">
   <div class="contato-texto">
     <h2 class="contato-titulo">Bora fazer <span class="amarelo">um projeto?</span></h2>

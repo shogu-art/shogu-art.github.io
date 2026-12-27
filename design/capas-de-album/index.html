@@ -15,6 +15,35 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css?v=30">
+<link rel="stylesheet" href="/assets/proj/proj.css">
+<style>
+@font-face{font-family:'Anton';font-weight:400;font-display:swap;src:url(/assets/proj/fontes/anton-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Space Mono';font-weight:400;font-display:swap;src:url(/assets/proj/fontes/space-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Space Mono';font-weight:700;font-display:swap;src:url(/assets/proj/fontes/space-mono-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-weight:400;font-display:swap;src:url(/assets/proj/fontes/archivo-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-weight:500;font-display:swap;src:url(/assets/proj/fontes/archivo-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-weight:700;font-display:swap;src:url(/assets/proj/fontes/archivo-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-weight:800;font-display:swap;src:url(/assets/proj/fontes/archivo-latin-800-normal.woff2) format('woff2')}
+.proj{--bg:#111;--ink:#fff;--ti:Anton,sans-serif;--tx:'Space Mono',monospace;--bt:#f5dc1e;--btx:#111}
+.proj .h{padding:60px 0;min-height:62vh;display:grid;align-content:end}
+.proj .h h1{font-size:clamp(64px,16vw,230px);line-height:.95}
+.proj .lp{position:sticky;top:0;min-height:100vh;display:grid;align-items:center;padding:30px 0;overflow:hidden}
+.proj .lp .w{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center}
+.proj .lp h2{font-size:clamp(56px,12vw,180px)}
+.proj .di{position:relative;width:min(560px,88vw);aspect-ratio:1.36;border:0;background:none;padding:0}
+.proj .di img.c{position:absolute;left:0;top:0;height:100%;z-index:2;box-shadow:10px 0 30px rgba(0,0,0,.5)}
+.proj .di .v{position:absolute;left:2%;top:12%;height:76%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#0a0a0a 0 2px,#222 3px 4px);transition:left .8s cubic-bezier(.16,1,.3,1)}
+.proj .di .v img{position:absolute;inset:31%;width:38%;height:38%;border-radius:50%;object-fit:cover}
+.proj .di.on .v{left:42%;animation:g 1.8s linear infinite}
+@keyframes g{to{transform:rotate(1turn)}}
+.proj .lp a{display:inline-block;margin-top:14px}
+.proj .f{position:relative;background:#111;padding:80px 0}
+.proj .f h2{font-size:clamp(40px,7vw,96px);margin-bottom:26px}
+.proj .gr{display:grid;grid-template-columns:1fr 1fr;position:relative}
+@media(max-width:820px){.proj .lp .w{grid-template-columns:1fr;gap:18px}
+.proj .gr{grid-template-columns:1fr}
+}
+</style>
 <script>(function(d){var calmo=matchMedia("(prefers-reduced-motion: reduce)").matches;if(!calmo)d.classList.add("js");if(!sessionStorage.getItem("shogu-intro")&&!calmo)d.classList.add("com-intro");else if(sessionStorage.getItem("shogu-troca")&&!calmo)d.classList.add("com-troca");})(document.documentElement);</script>
 <script src="/app.js?v=30" defer></script>
 </head>
@@ -36,23 +65,18 @@
   <nav id="menu"><a href="/sobre/">Sobre</a><a href="/works/">Works</a><a href="/design/" aria-current=page>Design</a><a href="/ilustracao/">Ilustração</a><a href="/shop/">Shop</a><a href="#contato" class="topo-cta">Contato</a></nav>
 </header>
 <main>
-<article class="arte">
-    <a class="voltar" href="/design/">← Design</a>
-    <div class="arte-grade">
-      <div class="arte-midia"><button class="arte-principal" data-zoom="/assets/img/design/capas-de-album/g/01.jpg" data-legenda="Capas de álbum"><img src="/assets/img/design/capas-de-album/01.jpg" alt="Capas de álbum"></button><div class="arte-extras"><figure class="arte-extra-fig" style="--i:0"><button class="arte-extra" data-zoom="/assets/img/design/capas-de-album/g/02.jpg" data-legenda="Capas de álbum"><img loading="lazy" src="/assets/img/design/capas-de-album/02.jpg" alt="Capas de álbum, imagem 2"></button></figure><figure class="arte-extra-fig" style="--i:1"><button class="arte-extra" data-zoom="/assets/img/design/capas-de-album/g/03.jpg" data-legenda="Capas de álbum"><img loading="lazy" src="/assets/img/design/capas-de-album/03.jpg" alt="Capas de álbum, imagem 3"></button></figure><figure class="arte-extra-fig" style="--i:2"><button class="arte-extra" data-zoom="/assets/img/design/capas-de-album/g/04.jpg" data-legenda="Capas de álbum"><img loading="lazy" src="/assets/img/design/capas-de-album/04.jpg" alt="Capas de álbum, imagem 4"></button></figure><figure class="arte-extra-fig" style="--i:3"><button class="arte-extra" data-zoom="/assets/img/design/capas-de-album/g/05.jpg" data-legenda="Capas de álbum"><img loading="lazy" src="/assets/img/design/capas-de-album/05.jpg" alt="Capas de álbum, imagem 5"></button></figure><figure class="arte-extra-fig" style="--i:4"><button class="arte-extra" data-zoom="/assets/img/design/capas-de-album/g/06.jpg" data-legenda="Capas de álbum"><img loading="lazy" src="/assets/img/design/capas-de-album/06.jpg" alt="Capas de álbum, imagem 6"></button></figure><figure class="arte-extra-fig" style="--i:5"><button class="arte-extra" data-zoom="/assets/img/design/capas-de-album/g/07.jpg" data-legenda="Capas de álbum"><img loading="lazy" src="/assets/img/design/capas-de-album/07.jpg" alt="Capas de álbum, imagem 7"></button></figure><figure class="arte-extra-fig" style="--i:6"><button class="arte-extra" data-zoom="/assets/img/design/capas-de-album/g/08.jpg" data-legenda="Capas de álbum"><img loading="lazy" src="/assets/img/design/capas-de-album/08.jpg" alt="Capas de álbum, imagem 8"></button></figure></div></div>
-      <div class="arte-info">
-        <h1>Capas de álbum</h1>
-        <p class="arte-meta">Projeto universitário · Ilustração / Identidade</p>
-        <div class="arte-texto"><p>Capas ilustradas para músicas de rap: retratos digitais com cores chapadas e tipografia forte, como Só Rock 3, Troféu e Brime!. Cada capa aparece também montada num mockup de vinil.</p></div>
-        <p><a class="botao botao-linha" href="https://www.behance.net/gallery/246565191/Capas-de-Album-(Projeto-universitario)" target="_blank" rel="noopener">Ver completo no Behance</a></p>
-        <p class="arte-dica">Clique na imagem para ver em tela cheia e aproximar os detalhes.</p>
-      </div>
-    </div>
-    <nav class="arte-nav" aria-label="Outros trabalhos">
+<article class="proj proj-capas">
+<div class="alto"><a href="/design/">← Design</a><span>Capas de álbum</span></div>
+<section class="w h"><h1>Quatro sons, quatro caras</h1><p style="margin-top:20px">Capas ilustradas para músicas de rap, com retrato digital em cor chapada. Projeto universitário, sem ligação com os artistas. Toque numa capa para o disco sair.</p></section>
+<section class="lp" style="background:#b2c87c;color:#1b2440"><div class="w"><button class="di" aria-pressed="false" aria-label="Tirar o disco de Running"><img class="c" src="/assets/proj/img/capas/c02.webp" alt="Capa ilustrada Running"><span class="v"><img src="/assets/proj/img/capas/c02.webp" alt=""></span></button><div><h2>Running</h2><p>Febem de cabeça para baixo, com o título correndo na vertical.</p></div></div></section><section class="lp" style="background:#7d1210;color:#ffe9d6"><div class="w"><button class="di" aria-pressed="false" aria-label="Tirar o disco de Só Rock 3"><img class="c" src="/assets/proj/img/capas/c04.webp" alt="Capa ilustrada Só Rock 3"><span class="v"><img src="/assets/proj/img/capas/c04.webp" alt=""></span></button><div><h2>Só Rock 3</h2><p>Major RD em close, de dente à mostra e vermelho por todo lado.</p></div></div></section><section class="lp" style="background:#ee9a2b;color:#141414"><div class="w"><button class="di" aria-pressed="false" aria-label="Tirar o disco de Troféu"><img class="c" src="/assets/proj/img/capas/c06.webp" alt="Capa ilustrada Troféu"><span class="v"><img src="/assets/proj/img/capas/c06.webp" alt=""></span></button><div><h2>Troféu</h2><p>Rosto em preto e branco. O laranja fica só para a palavra.</p></div></div></section><section class="lp" style="background:#f5dc1e;color:#141414"><div class="w"><button class="di" aria-pressed="false" aria-label="Tirar o disco de Brime!"><img class="c" src="/assets/proj/img/capas/c08.webp" alt="Capa ilustrada Brime!"><span class="v"><img src="/assets/proj/img/capas/c08.webp" alt=""></span></button><div><h2>Brime!</h2><p>A mão vem na direção de quem olha e o título atravessa a cena.</p></div></div></section>
+<section class="f"><div class="w"><h2>O filme</h2><div class="filme" data-v="/assets/proj/video/capas.mp4"><img src="/assets/proj/img/poster/capas.webp" alt="Quadro do filme de Capas de álbum" loading="lazy"><button><span>Assistir ao filme do projeto</span></button></div></div></section><div class="gr"><button class="z " style="" data-zoom="/assets/img/design/capas-de-album/g/01.jpg" data-legenda="Detalhe da capa Running" aria-label="Ampliar: Detalhe da capa Running"><img src="/assets/proj/img/capas/01.webp" alt="Detalhe da capa Running" loading="lazy"></button><button class="z " style="" data-zoom="/assets/img/design/capas-de-album/g/03.jpg" data-legenda="Detalhe da capa Só Rock 3" aria-label="Ampliar: Detalhe da capa Só Rock 3"><img src="/assets/proj/img/capas/03.webp" alt="Detalhe da capa Só Rock 3" loading="lazy"></button><button class="z " style="" data-zoom="/assets/img/design/capas-de-album/g/05.jpg" data-legenda="Detalhe da capa Troféu" aria-label="Ampliar: Detalhe da capa Troféu"><img src="/assets/proj/img/capas/05.webp" alt="Detalhe da capa Troféu" loading="lazy"></button><button class="z " style="" data-zoom="/assets/img/design/capas-de-album/g/07.jpg" data-legenda="Detalhe da capa Brime!" aria-label="Ampliar: Detalhe da capa Brime!"><img src="/assets/proj/img/capas/07.webp" alt="Detalhe da capa Brime!" loading="lazy"></button><button class="z " style="" data-zoom="/assets/img/design/capas-de-album/g/02.jpg" data-legenda="Vinil Running" aria-label="Ampliar: Vinil Running"><img src="/assets/proj/img/capas/02.webp" alt="Vinil Running" loading="lazy"></button><button class="z " style="" data-zoom="/assets/img/design/capas-de-album/g/04.jpg" data-legenda="Vinil Só Rock 3" aria-label="Ampliar: Vinil Só Rock 3"><img src="/assets/proj/img/capas/04.webp" alt="Vinil Só Rock 3" loading="lazy"></button><button class="z " style="" data-zoom="/assets/img/design/capas-de-album/g/06.jpg" data-legenda="Vinil Troféu" aria-label="Ampliar: Vinil Troféu"><img src="/assets/proj/img/capas/06.webp" alt="Vinil Troféu" loading="lazy"></button><button class="z " style="" data-zoom="/assets/img/design/capas-de-album/g/08.jpg" data-legenda="Vinil Brime!" aria-label="Ampliar: Vinil Brime!"><img src="/assets/proj/img/capas/08.webp" alt="Vinil Brime!" loading="lazy"></button></div>
+<section class="fim"><h2>Capas de álbum</h2><p><strong>Projeto universitário · Ilustração / Identidade</strong></p><p>Capas ilustradas para músicas de rap: retratos digitais com cores chapadas e tipografia forte, como Só Rock 3, Troféu e Brime!. Cada capa aparece também montada num mockup de vinil.</p><a class="bh" href="https://www.behance.net/gallery/246565191/Capas-de-Album-(Projeto-universitario)" target="_blank" rel="noopener">Ver completo no Behance</a><nav class="arte-nav" aria-label="Outros trabalhos">
       <a href="/design/social-media/"><small>Anterior</small>Social media: posts e vídeos</a>
       <a href="/design/projeto-integrado-uscs-1/" class="arte-prox"><small>Próximo</small>Projeto Integrado USCS</a>
-    </nav>
-  </article>
+    </nav></section>
+</article>
+<script src="/assets/proj/proj.js"></script>
+<script>{document.querySelectorAll('.di').forEach(b=>b.onclick=()=>b.setAttribute('aria-pressed',b.classList.toggle('on')))}</script>
 <section id="contato" class="contato">
   <div class="contato-texto">
     <h2 class="contato-titulo">Bora fazer <span class="amarelo">um projeto?</span></h2>
