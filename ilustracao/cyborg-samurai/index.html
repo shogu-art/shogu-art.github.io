@@ -15,6 +15,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css?v=30">
+<link rel="stylesheet" href="/assets/proj/pi.css">
+<style>
+@font-face{font-family:'Saira Extra Condensed';font-weight:800;font-display:swap;src:url(/assets/proj/fontes/saira-extra-condensed-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Archivo Narrow';font-weight:400;font-display:swap;src:url(/assets/proj/fontes/archivo-narrow-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Archivo Narrow';font-weight:700;font-display:swap;src:url(/assets/proj/fontes/archivo-narrow-latin-700-normal.woff2) format('woff2')}
+.pi-cyborg{--bg:#0c1230;--ink:#eef4f6;--ti:'Saira Extra Condensed',sans-serif;--pw:800;--tx:'Archivo Narrow',sans-serif;--ac:#19f0f0;--aci:#06122a;font-size:19px}.pi-cyborg h1,.pi-cyborg h2{text-transform:uppercase;transform:skewX(-9deg);transform-origin:0 100%}
+.c-ar{position:relative;max-width:calc(72vh*1.657);margin-inline:auto}.c-ar canvas{width:100%;aspect-ratio:1.657}.c-hud{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;padding:10px max(12px,3vw);font:800 clamp(18px,2.2vw,28px)/1 'Saira Extra Condensed',sans-serif;text-transform:uppercase}.c-hud i{display:block;height:20px;background:#33406a;transform:skewX(-20deg);margin-bottom:6px;position:relative}.c-hud i::after{content:"";position:absolute;inset:0;background:#19f0f0;transform-origin:0 0;transform:scaleX(var(--v,.25));transition:transform .5s cubic-bezier(.2,.9,.2,1)}.c-hud div:last-child{text-align:right}.c-hud div:last-child i::after{background:#d8402b;transform-origin:100% 0;transform:scaleX(calc(1 - var(--v,.25)))}.c-hud b{color:#f0a838;font-size:1.7em}
+.c-r{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:12px max(12px,3vw)}.c-r button{border:0;background:#1d2854;color:#eef4f6;font:800 clamp(19px,2.6vw,34px)/1 'Saira Extra Condensed',sans-serif;text-transform:uppercase;padding:16px 6px;min-height:54px}.c-r [aria-pressed=true]{background:#d8402b}
+.c-t{padding:6px max(16px,4vw) 10px}@media(min-width:800px){.c-t h1 span{display:inline!important}}.c-t h1{font-size:clamp(64px,12vw,170px);line-height:.82;color:#eef4f6}.c-t h1 span{color:#ff5a42;display:block}</style>
 <script>(function(d){var calmo=matchMedia("(prefers-reduced-motion: reduce)").matches;if(!calmo)d.classList.add("js");if(!sessionStorage.getItem("shogu-intro")&&!calmo)d.classList.add("com-intro");else if(sessionStorage.getItem("shogu-troca")&&!calmo)d.classList.add("com-troca");})(document.documentElement);</script>
 <script src="/app.js?v=30" defer></script>
 </head>
@@ -36,23 +45,23 @@
   <nav id="menu"><a href="/sobre/">Sobre</a><a href="/works/">Works</a><a href="/design/">Design</a><a href="/ilustracao/" aria-current=page>Ilustração</a><a href="/shop/">Shop</a><a href="#contato" class="topo-cta">Contato</a></nav>
 </header>
 <main>
-<article class="arte">
-    <a class="voltar" href="/ilustracao/">← Ilustração</a>
-    <div class="arte-grade">
-      <div class="arte-midia"><button class="arte-principal" data-zoom="/assets/img/ilustracoes/cyborg-samurai/g/final.jpg" data-legenda="Cyborg Samurai"><img src="/assets/img/ilustracoes/cyborg-samurai/final.jpg" alt="Cyborg Samurai"></button><div class="arte-extras"><figure class="arte-extra-fig" style="--i:0"><button class="arte-extra" data-zoom="/assets/img/ilustracoes/cyborg-samurai/g/rascunho.jpg" data-legenda="Cyborg Samurai: Rascunho"><img loading="lazy" src="/assets/img/ilustracoes/cyborg-samurai/rascunho.jpg" alt="Cyborg Samurai, Rascunho"></button><figcaption>Rascunho</figcaption></figure><figure class="arte-extra-fig" style="--i:1"><button class="arte-extra" data-zoom="/assets/img/ilustracoes/cyborg-samurai/g/metade-do-processo.jpg" data-legenda="Cyborg Samurai: Metade do processo"><img loading="lazy" src="/assets/img/ilustracoes/cyborg-samurai/metade-do-processo.jpg" alt="Cyborg Samurai, Metade do processo"></button><figcaption>Metade do processo</figcaption></figure><figure class="arte-extra-fig" style="--i:2"><button class="arte-extra" data-zoom="/assets/img/ilustracoes/cyborg-samurai/g/teste-de-tons.jpg" data-legenda="Cyborg Samurai: Teste de tons"><img loading="lazy" src="/assets/img/ilustracoes/cyborg-samurai/teste-de-tons.jpg" alt="Cyborg Samurai, Teste de tons"></button><figcaption>Teste de tons</figcaption></figure></div></div>
-      <div class="arte-info">
-        <h1>Cyborg Samurai</h1>
-        <p class="arte-meta">Ilustração digital</p>
-        <div class="arte-texto"><p>Um personagem que criei há alguns anos, inspirado em um personagem do jogo de luta Streets of Rage.</p></div>
-        
-        <p class="arte-dica">Clique na imagem para ver em tela cheia e aproximar os detalhes.</p>
-      </div>
-    </div>
-    <nav class="arte-nav" aria-label="Outros trabalhos">
+<article class="pi pi-cyborg"><div class="x-alto"><a href="/ilustracao/">← Ilustração</a><span>Cyborg Samurai</span></div><section><div class="c-t"><h1>Cyborg <span>Samurai</span></h1></div><div class="c-ar"><div class="c-hud"><div><i></i>Cyborg Samurai</div><b>1</b><div><i></i>Folha em branco</div></div><canvas role="img" aria-label="Cyborg Samurai: a etapa escolhida do desenho"></canvas><div class="c-r"><button aria-pressed="true">Rascunho</button><button aria-pressed="false">Cor</button><button aria-pressed="false">Tons</button><button aria-pressed="false">Final</button></div></div></section>
+<section class="x-s x-w"><h2>A luta completa</h2><div class="x-f" data-v="/assets/proj/video/cyborg.mp4"><img src="/assets/proj/img/poster/cyborg.webp" alt="Quadro do filme" loading="lazy"><button><span>Assistir ao filme</span></button></div></section>
+<section class="x-w"><h2 style="font-size:clamp(38px,6.4vw,84px);margin-bottom:22px">Quadro a quadro</h2><div class="x-g2"><button class="x-z " data-zoom="/assets/img/ilustracoes/cyborg-samurai/g/final.jpg" data-legenda="Arte final" aria-label="Ampliar: Arte final"><img src="/assets/proj/il/cyborg-samurai-final.webp" alt="Arte final" width="3267" height="1971" loading="lazy"></button><button class="x-z " data-zoom="/assets/img/ilustracoes/cyborg-samurai/g/rascunho.jpg" data-legenda="Rascunho" aria-label="Ampliar: Rascunho"><img src="/assets/proj/il/cyborg-samurai-rascunho.webp" alt="Rascunho" width="3553" height="2448" loading="lazy"></button><button class="x-z " data-zoom="/assets/img/ilustracoes/cyborg-samurai/g/metade-do-processo.jpg" data-legenda="Metade do processo" aria-label="Ampliar: Metade do processo"><img src="/assets/proj/il/cyborg-samurai-metade-do-processo.webp" alt="Metade do processo" width="3561" height="2523" loading="lazy"></button><button class="x-z " data-zoom="/assets/img/ilustracoes/cyborg-samurai/g/teste-de-tons.jpg" data-legenda="Teste de tons" aria-label="Ampliar: Teste de tons"><img src="/assets/proj/il/cyborg-samurai-teste-de-tons.webp" alt="Teste de tons" width="3267" height="1971" loading="lazy"></button></div></section><section class="x-fim x-w"><h2>Sobre</h2><p><strong>Ilustração digital</strong></p><p>Um personagem que criei há alguns anos, inspirado em um personagem do jogo de luta Streets of Rage.</p><nav class="arte-nav" aria-label="Outros trabalhos">
       <a href="/ilustracao/brasilidades/"><small>Anterior</small>Brasilidades</a>
       <a href="/ilustracao/space-skull/" class="arte-prox"><small>Próximo</small>Space Skull</a>
-    </nav>
-  </article>
+    </nav></section></article>
+<script type="module">import{sh,risca,cl,mx,se,io,ou,back}from'/assets/proj/il/kit.js';
+const P=document.querySelector('.pi'),$=(s,e=P)=>e.querySelector(s),$$=(s,e=P)=>[...e.querySelectorAll(s)],calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,D='/assets/proj/il/';
+const im=n=>new Promise((k,r)=>{const g=new Image;g.onload=()=>k(g);g.onerror=r;g.src=D+(n.includes('.')?n:n+'.webp')});
+const vivo=(el,f)=>{let v=false,q=0;const t=a=>{q=0;if(!v)return;f(a/1000);if(!calmo)q=requestAnimationFrame(t)};new IntersectionObserver(r=>{v=r[0].isIntersecting;if(v&&!q)q=requestAnimationFrame(t)},{rootMargin:'80px'}).observe(el);return()=>{if(!q)q=requestAnimationFrame(t)}};
+const tela=(c,d=1.5)=>{const r=c.getBoundingClientRect(),k=Math.min(devicePixelRatio||1,d);if(c.width!==Math.round(r.width*k)||c.height!==Math.round(r.height*k)){c.width=Math.round(r.width*k);c.height=Math.round(r.height*k)}return[c.getContext('2d'),c.width,c.height,k]};
+$$('.x-f').forEach(f=>f.querySelector('button').onclick=()=>{const v=document.createElement('video');v.src=f.dataset.v;v.controls=v.playsInline=v.autoplay=true;f.replaceChildren(v);v.play().catch(()=>{})});
+const FOGO='float m=texture2D(b,u).r;vec2 q=u;float n=fb(vec2(u.x*9.,u.y*7.+t*1.9))-.5,n2=fb(vec2(u.x*17.+4.,u.y*12.+t*3.1))-.5;float s=m;q.x+=s*(n*.050+n2*.018);q.y+=s*(n2*.050+.010*sin(t*5.));vec4 c=texture2D(a,q);float m2=texture2D(b,q).r;vec4 o=texture2D(a,u);c=mix(o,c,smoothstep(.0,.4,max(m,m2)));gl_FragColor=vec4(c.rgb,1.);';
+const I=await Promise.all(['cyb-risco','cyb-cor','cyb-tom','cyb'].map(im)),M=await im('cyb-fogo'),c=$('.c-ar canvas'),bs=$$('.c-r button'),h=$('.c-hud');let a=0,v=0,t0=-9;const w=1000,hh=Math.round(1000/1.657);
+const quad=(i,t)=>i==3?sh(FOGO,[I[3],M],{t:calmo?0:t,w:1200,h:724}):I[i];
+const ac=vivo(c,t=>{const[g,W,H]=tela(c);const p=cl((t-t0)/.45);g.drawImage(quad(p<1?v:a,t),0,0,W,H);if(p<1){const x=mx(-W*.3,W*1.2,io(p));g.save();g.beginPath();g.moveTo(-W,0);g.lineTo(x+H*.35,0);g.lineTo(x,H);g.lineTo(-W,H);g.clip();g.drawImage(quad(a,t),0,0,W,H);g.restore();g.strokeStyle='#19f0f0';g.lineWidth=W*.014;g.beginPath();g.moveTo(x+H*.35,0);g.lineTo(x,H);g.stroke();if(calmo)t0=-9}});
+let mexeu=false;const vai=i=>{if(i===a)return;v=a;a=i;t0=performance.now()/1000;bs.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));h.style.setProperty('--v',(i+1)/4);h.querySelector('b').textContent=i+1;ac()};bs.forEach((b,i)=>b.onclick=()=>{mexeu=true;vai(i)});if(!calmo){let k=0;const q=setInterval(()=>{if(mexeu||k>2)return clearInterval(q);vai(++k)},2600)}</script>
 <section id="contato" class="contato">
   <div class="contato-texto">
     <h2 class="contato-titulo">Bora fazer <span class="amarelo">um projeto?</span></h2>

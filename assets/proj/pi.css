@@ -1,0 +1,12 @@
+.pi{position:relative;z-index:1;overflow-x:clip;background:var(--bg);color:var(--ink);font:18px/1.55 var(--tx)}
+.pi *{box-sizing:border-box}.pi h1,.pi h2,.pi h3{font-family:var(--ti);font-weight:var(--pw,400);line-height:1;margin:0;letter-spacing:normal;text-transform:none;text-shadow:none;color:inherit;text-wrap:balance}
+.pi p{margin:0;max-width:60ch}.pi p+.x-bs{margin-top:16px}.pi img,.pi canvas,.pi video{display:block;max-width:100%}.pi button{font:inherit;color:inherit;cursor:pointer}.pi :focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+.x-w{width:min(1240px,100% - 32px);margin-inline:auto}.x-alto{display:flex;justify-content:space-between;gap:16px;padding:14px max(16px,4vw);font-weight:700;position:relative;z-index:3}.x-alto a{color:inherit;text-underline-offset:4px;padding:8px 0}.x-alto span{padding:8px 0}
+.x-s{padding-block:clamp(56px,8vw,110px)}.x-s>h2,.x-s .x-t{font-size:clamp(38px,6.4vw,84px);margin-bottom:22px}
+.x-z{border:0;background:none;padding:0;display:block;width:100%;cursor:zoom-in}.x-z img{width:100%;height:auto}
+.x-f{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}.x-f img,.x-f video{width:100%;height:100%;object-fit:cover}.x-f button{position:absolute;inset:0;border:0;background:none;display:grid;place-items:end start;padding:0}.x-f span{background:var(--ac);color:var(--aci);font-weight:700;font-size:18px;line-height:1;padding:19px 22px}
+.pi .x-b{border:0;background:var(--ac);color:var(--aci);font-weight:700;line-height:1.1;padding:15px 18px;min-height:48px}.pi .x-b[aria-pressed=false]{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}.x-bs{display:flex;flex-wrap:wrap;gap:10px}
+.x-fim{padding-block:clamp(56px,8vw,110px) 40px;display:grid;gap:16px}.x-fim h2{font-size:clamp(38px,6.4vw,84px)}.x-fim .arte-nav{border-top-color:currentColor;margin-top:26px}.x-fim .arte-nav a,.x-fim .arte-nav small{color:inherit}.x-fim .arte-nav a:hover{color:inherit;text-decoration:underline}
+.x-g2{display:grid;gap:18px}@media(min-width:760px){.x-g2{grid-template-columns:1fr 1fr;gap:26px}}
+.pi input[type=range]{width:100%;height:48px;accent-color:var(--ac);margin:0;touch-action:pan-y}
+@media(prefers-reduced-motion:reduce){.pi *,.pi *::before,.pi *::after{animation:none!important;transition:none!important}}
