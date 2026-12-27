@@ -56,12 +56,12 @@
       <a href="/ilustracao/esqueletos-criticos/"><small>Anterior</small>Esqueletos Críticos</a>
       <a href="/ilustracao/kois/" class="arte-prox"><small>Próximo</small>Kois</a>
     </nav></section></article>
-<script type="module">import{sh,risca,cl,mx,se,io,ou,back}from'/assets/proj/il/kit.js';
+<script>document.querySelectorAll('.x-f').forEach(f=>f.querySelector('button').onclick=()=>{const v=document.createElement('video');v.src=f.dataset.v;v.controls=v.playsInline=v.autoplay=true;f.replaceChildren(v);v.play().catch(()=>{})})</script>
+<script type="module">import{sh,risca,cl,mx,se,io,ou,back}from'/assets/proj/il/kit.js?v=2';
 const P=document.querySelector('.pi'),$=(s,e=P)=>e.querySelector(s),$$=(s,e=P)=>[...e.querySelectorAll(s)],calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,D='/assets/proj/il/';
 const im=n=>new Promise((k,r)=>{const g=new Image;g.onload=()=>k(g);g.onerror=r;g.src=D+(n.includes('.')?n:n+'.webp')});
 const vivo=(el,f)=>{let v=false,q=0;const t=a=>{q=0;if(!v)return;f(a/1000);if(!calmo)q=requestAnimationFrame(t)};new IntersectionObserver(r=>{v=r[0].isIntersecting;if(v&&!q)q=requestAnimationFrame(t)},{rootMargin:'80px'}).observe(el);return()=>{if(!q)q=requestAnimationFrame(t)}};
 const tela=(c,d=1.5)=>{const r=c.getBoundingClientRect(),k=Math.min(devicePixelRatio||1,d);if(c.width!==Math.round(r.width*k)||c.height!==Math.round(r.height*k)){c.width=Math.round(r.width*k);c.height=Math.round(r.height*k)}return[c.getContext('2d'),c.width,c.height,k]};
-$$('.x-f').forEach(f=>f.querySelector('button').onclick=()=>{const v=document.createElement('video');v.src=f.dataset.v;v.controls=v.playsInline=v.autoplay=true;f.replaceChildren(v);v.play().catch(()=>{})});
 {const b=$('.i-som .x-b'),t=$('.i-tm');b.onclick=()=>{const a=t.classList.toggle('gira');b.setAttribute('aria-pressed',a);b.textContent=a?'Parar o disco':'Girar o disco'}}</script>
 <section id="contato" class="contato">
   <div class="contato-texto">

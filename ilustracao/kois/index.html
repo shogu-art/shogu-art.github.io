@@ -54,12 +54,12 @@
       <a href="/ilustracao/isso-nao-e-uma-obra-de-arte/"><small>Anterior</small>Isso não é uma obra de arte</a>
       <a href="/ilustracao/e-isso-podcast/" class="arte-prox"><small>Próximo</small>É isso Podcast</a>
     </nav></section></article>
-<script type="module">import{sh,risca,cl,mx,se,io,ou,back}from'/assets/proj/il/kit.js';
+<script>document.querySelectorAll('.x-f').forEach(f=>f.querySelector('button').onclick=()=>{const v=document.createElement('video');v.src=f.dataset.v;v.controls=v.playsInline=v.autoplay=true;f.replaceChildren(v);v.play().catch(()=>{})})</script>
+<script type="module">import{sh,risca,cl,mx,se,io,ou,back}from'/assets/proj/il/kit.js?v=2';
 const P=document.querySelector('.pi'),$=(s,e=P)=>e.querySelector(s),$$=(s,e=P)=>[...e.querySelectorAll(s)],calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,D='/assets/proj/il/';
 const im=n=>new Promise((k,r)=>{const g=new Image;g.onload=()=>k(g);g.onerror=r;g.src=D+(n.includes('.')?n:n+'.webp')});
 const vivo=(el,f)=>{let v=false,q=0;const t=a=>{q=0;if(!v)return;f(a/1000);if(!calmo)q=requestAnimationFrame(t)};new IntersectionObserver(r=>{v=r[0].isIntersecting;if(v&&!q)q=requestAnimationFrame(t)},{rootMargin:'80px'}).observe(el);return()=>{if(!q)q=requestAnimationFrame(t)}};
 const tela=(c,d=1.5)=>{const r=c.getBoundingClientRect(),k=Math.min(devicePixelRatio||1,d);if(c.width!==Math.round(r.width*k)||c.height!==Math.round(r.height*k)){c.width=Math.round(r.width*k);c.height=Math.round(r.height*k)}return[c.getContext('2d'),c.width,c.height,k]};
-$$('.x-f').forEach(f=>f.querySelector('button').onclick=()=>{const v=document.createElement('video');v.src=f.dataset.v;v.controls=v.playsInline=v.autoplay=true;f.replaceChildren(v);v.play().catch(()=>{})});
 const NADA='vec2 q=u;float r=smoothstep(.42,.95,u.x)*smoothstep(.62,.05,u.y);float n=smoothstep(.55,.85,u.x)*smoothstep(.45,.62,u.y);float f=smoothstep(.45,.0,u.x)*.35;float am=p1.x;q.y+=am*(r*.034*sin(u.x*11.-t*3.2)+n*.020*sin(u.x*14.-t*4.1+1.)+f*.006*sin(u.y*20.+t*2.));q.x+=am*(r*.012*sin(u.y*13.+t*2.4)+f*.005*sin(u.y*16.-t*1.7));gl_FragColor=texture2D(a,q)*step(0.,q.x)*step(q.x,1.)*step(0.,q.y)*step(q.y,1.);';
 const BANHO='float n=fb(u*5.+vec2(0.,t*.15));float d=distance(u*vec2(1.1,1.),vec2(.5,.52))*1.25+(n-.5)*.34;float k=p1.x*1.45-.2;float m=smoothstep(k,k-.035,d);vec4 A=texture2D(a,u),B=texture2D(b,u);vec4 c=mix(A,B,m);c.rgb*=1.-smoothstep(.05,.0,abs(d-k))*.18;gl_FragColor=c;';
 const DOIS='vec2 q=u;float d=smoothstep(.55,.95,u.y)*smoothstep(.62,.1,u.x)+smoothstep(.45,.1,u.x)*.5;float l=smoothstep(.62,.9,u.x)*smoothstep(.45,.65,u.y);float bo=smoothstep(0.,.12,u.x)*smoothstep(1.,.88,u.x)*smoothstep(0.,.12,u.y)*smoothstep(1.,.88,u.y);q.x+=bo*(.014*d*sin(u.y*12.-t*2.6)+.007*l*sin(u.y*18.+t*3.));q.y+=bo*(.010*d*sin(u.x*14.+t*2.)+.007*l*sin(u.x*20.-t*3.4));gl_FragColor=texture2D(a,q);';

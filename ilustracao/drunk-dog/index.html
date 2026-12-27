@@ -57,12 +57,12 @@
       <a href="/ilustracao/e-isso-podcast/"><small>Anterior</small>É isso Podcast</a>
       <a href="/ilustracao/n-hype/" class="arte-prox"><small>Próximo</small>N**** Hype</a>
     </nav></section></article>
-<script type="module">import{sh,risca,cl,mx,se,io,ou,back}from'/assets/proj/il/kit.js';
+<script>document.querySelectorAll('.x-f').forEach(f=>f.querySelector('button').onclick=()=>{const v=document.createElement('video');v.src=f.dataset.v;v.controls=v.playsInline=v.autoplay=true;f.replaceChildren(v);v.play().catch(()=>{})})</script>
+<script type="module">import{sh,risca,cl,mx,se,io,ou,back}from'/assets/proj/il/kit.js?v=2';
 const P=document.querySelector('.pi'),$=(s,e=P)=>e.querySelector(s),$$=(s,e=P)=>[...e.querySelectorAll(s)],calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,D='/assets/proj/il/';
 const im=n=>new Promise((k,r)=>{const g=new Image;g.onload=()=>k(g);g.onerror=r;g.src=D+(n.includes('.')?n:n+'.webp')});
 const vivo=(el,f)=>{let v=false,q=0;const t=a=>{q=0;if(!v)return;f(a/1000);if(!calmo)q=requestAnimationFrame(t)};new IntersectionObserver(r=>{v=r[0].isIntersecting;if(v&&!q)q=requestAnimationFrame(t)},{rootMargin:'80px'}).observe(el);return()=>{if(!q)q=requestAnimationFrame(t)}};
 const tela=(c,d=1.5)=>{const r=c.getBoundingClientRect(),k=Math.min(devicePixelRatio||1,d);if(c.width!==Math.round(r.width*k)||c.height!==Math.round(r.height*k)){c.width=Math.round(r.width*k);c.height=Math.round(r.height*k)}return[c.getContext('2d'),c.width,c.height,k]};
-$$('.x-f').forEach(f=>f.querySelector('button').onclick=()=>{const v=document.createElement('video');v.src=f.dataset.v;v.controls=v.playsInline=v.autoplay=true;f.replaceChildren(v);v.play().catch(()=>{})});
 {const s=$('.d-ab');let x=.64,y=.30,ax=x,ay=y;const v=e=>{const r=s.getBoundingClientRect();x=cl((e.clientX-r.left)/r.width,.05,.95);y=cl((e.clientY-r.top)/r.height,.06,.9);ac()};s.addEventListener('pointermove',v);s.addEventListener('pointerdown',v);const ac=vivo(s,t=>{ax+=(x-ax)*(calmo?1:.09);ay+=(y-ay)*(calmo?1:.09);s.style.setProperty('--x',(ax*100+(calmo?0:Math.sin(t*1.7)*.8)).toFixed(2)+'%');s.style.setProperty('--y',(ay*100).toFixed(2)+'%')})}
 {const b=$$('.x-bs button'),i=$$('.d-casa img');b.forEach((q,k)=>q.onclick=()=>{b.forEach((z,j)=>z.setAttribute('aria-pressed',j===k));i.forEach((z,j)=>z.classList.toggle('on',j===k))})}
 {const b=$('.d-bau');b.onclick=()=>{const a=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',a);b.setAttribute('aria-label',a?'Fechar o baú':'Abrir o baú')}}</script>

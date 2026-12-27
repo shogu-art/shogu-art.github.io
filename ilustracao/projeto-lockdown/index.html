@@ -53,12 +53,12 @@
       <a href="/ilustracao/personagem-cyberpunk/"><small>Anterior</small>Personagem cyberpunk</a>
       <a href="/ilustracao/pngtuber/" class="arte-prox"><small>Próximo</small>PNGTuber</a>
     </nav></section></article>
-<script type="module">import{sh,risca,cl,mx,se,io,ou,back}from'/assets/proj/il/kit.js';
+<script>document.querySelectorAll('.x-f').forEach(f=>f.querySelector('button').onclick=()=>{const v=document.createElement('video');v.src=f.dataset.v;v.controls=v.playsInline=v.autoplay=true;f.replaceChildren(v);v.play().catch(()=>{})})</script>
+<script type="module">import{sh,risca,cl,mx,se,io,ou,back}from'/assets/proj/il/kit.js?v=2';
 const P=document.querySelector('.pi'),$=(s,e=P)=>e.querySelector(s),$$=(s,e=P)=>[...e.querySelectorAll(s)],calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,D='/assets/proj/il/';
 const im=n=>new Promise((k,r)=>{const g=new Image;g.onload=()=>k(g);g.onerror=r;g.src=D+(n.includes('.')?n:n+'.webp')});
 const vivo=(el,f)=>{let v=false,q=0;const t=a=>{q=0;if(!v)return;f(a/1000);if(!calmo)q=requestAnimationFrame(t)};new IntersectionObserver(r=>{v=r[0].isIntersecting;if(v&&!q)q=requestAnimationFrame(t)},{rootMargin:'80px'}).observe(el);return()=>{if(!q)q=requestAnimationFrame(t)}};
 const tela=(c,d=1.5)=>{const r=c.getBoundingClientRect(),k=Math.min(devicePixelRatio||1,d);if(c.width!==Math.round(r.width*k)||c.height!==Math.round(r.height*k)){c.width=Math.round(r.width*k);c.height=Math.round(r.height*k)}return[c.getContext('2d'),c.width,c.height,k]};
-$$('.x-f').forEach(f=>f.querySelector('button').onclick=()=>{const v=document.createElement('video');v.src=f.dataset.v;v.controls=v.playsInline=v.autoplay=true;f.replaceChildren(v);v.play().catch(()=>{})});
 {const O=await im('lk-o1.png'),s=$('.l-ab'),c=$('canvas',s),b=$('button',s);let x=.62,y=.28,ax=x,ay=y,luz=0,on=false,mx0=false;const pn=document.createElement('canvas');const v=e=>{const r=s.getBoundingClientRect();x=(e.clientX-r.left)/r.width;y=(e.clientY-r.top)/r.height;mx0=true;ac()};s.addEventListener('pointermove',v);s.addEventListener('pointerdown',v);b.onclick=()=>{on=!on;b.setAttribute('aria-pressed',on);b.textContent=on?'Apagar a luz':'Acender a luz';ac()};
 let L=null;const ac=vivo(s,t=>{const[g,W,H]=tela(c,1.25);if(!mx0&&!calmo){x=.5+.24*Math.sin(t*.6);y=.26+.05*Math.sin(t*.9)}ax+=(x-ax)*(calmo?1:.12);ay+=(y-ay)*(calmo?1:.12);luz+=((on?1:0)-luz)*(calmo?1:.12);g.fillStyle='#14181b';g.fillRect(0,0,W,H);if(!L||L.H!==H||L.W!==W){L=document.createElement('canvas');const h=Math.min(1500,Math.round(H)),w=Math.round(O.width*h/O.height);L.width=w;L.height=h;L.getContext('2d').drawImage(risca(O,1,[.91,.89,.80],{w,h}),0,0);L.W=W;L.H=H}
 const k=Math.max(W/L.width,H/L.height),dw=L.width*k,dh=L.height*k,ox=Math.min(0,Math.max(W-dw,W/2-dw*.508)),oy=0;const lx=ox+dw*.537,ly=oy+dh*.555;const a=Math.atan2(ay*H-ly,ax*W-lx),R=Math.max(W,H)*1.1,f=!calmo&&Math.sin(t*41)+Math.sin(t*67)+Math.sin(t*13)>2.3?.4:1;

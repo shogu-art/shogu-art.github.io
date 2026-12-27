@@ -55,12 +55,12 @@
       <a href="/ilustracao/pngtuber/"><small>Anterior</small>PNGTuber</a>
       <a href="/ilustracao/cyborg-samurai/" class="arte-prox"><small>Próximo</small>Cyborg Samurai</a>
     </nav></section></article>
-<script type="module">import{sh,risca,cl,mx,se,io,ou,back}from'/assets/proj/il/kit.js';
+<script>document.querySelectorAll('.x-f').forEach(f=>f.querySelector('button').onclick=()=>{const v=document.createElement('video');v.src=f.dataset.v;v.controls=v.playsInline=v.autoplay=true;f.replaceChildren(v);v.play().catch(()=>{})})</script>
+<script type="module">import{sh,risca,cl,mx,se,io,ou,back}from'/assets/proj/il/kit.js?v=2';
 const P=document.querySelector('.pi'),$=(s,e=P)=>e.querySelector(s),$$=(s,e=P)=>[...e.querySelectorAll(s)],calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,D='/assets/proj/il/';
 const im=n=>new Promise((k,r)=>{const g=new Image;g.onload=()=>k(g);g.onerror=r;g.src=D+(n.includes('.')?n:n+'.webp')});
 const vivo=(el,f)=>{let v=false,q=0;const t=a=>{q=0;if(!v)return;f(a/1000);if(!calmo)q=requestAnimationFrame(t)};new IntersectionObserver(r=>{v=r[0].isIntersecting;if(v&&!q)q=requestAnimationFrame(t)},{rootMargin:'80px'}).observe(el);return()=>{if(!q)q=requestAnimationFrame(t)}};
 const tela=(c,d=1.5)=>{const r=c.getBoundingClientRect(),k=Math.min(devicePixelRatio||1,d);if(c.width!==Math.round(r.width*k)||c.height!==Math.round(r.height*k)){c.width=Math.round(r.width*k);c.height=Math.round(r.height*k)}return[c.getContext('2d'),c.width,c.height,k]};
-$$('.x-f').forEach(f=>f.querySelector('button').onclick=()=>{const v=document.createElement('video');v.src=f.dataset.v;v.controls=v.playsInline=v.autoplay=true;f.replaceChildren(v);v.play().catch(()=>{})});
 const G=await Promise.all([0,1,2,3,4,6].map(i=>im('gude'+i)));
 const gude=(g,i,x,y,r,rot)=>{g.save();g.translate(x,y);g.globalAlpha=.42;g.fillStyle='#5a3008';g.beginPath();g.ellipse(r*.35,r*.72,r*1.05,r*.42,0,0,7);g.fill();g.globalAlpha=1;g.save();g.beginPath();g.arc(0,0,r,0,7);g.clip();g.rotate(rot);g.drawImage(G[i%6],-r*1.12,-r*1.12,r*2.24,r*2.24);g.restore();let q=g.createRadialGradient(-r*.2,-r*.25,r*.45,0,0,r);q.addColorStop(0,'rgba(0,0,0,0)');q.addColorStop(.75,'rgba(0,10,30,.18)');q.addColorStop(1,'rgba(0,8,24,.72)');g.fillStyle=q;g.beginPath();g.arc(0,0,r,0,7);g.fill();q=g.createRadialGradient(-r*.38,-r*.42,0,-r*.38,-r*.42,r*.36);q.addColorStop(0,'rgba(255,255,255,.95)');q.addColorStop(.35,'rgba(255,255,255,.5)');q.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=q;g.fillRect(-r,-r,r*2,r*2);g.restore()};
 {const c=$('.b-chao canvas');let B=null,p=null,u=0;const ini=(w,h)=>{const m=Math.min(w,h);B=Array.from({length:w>700?15:10},(_,i)=>{const r=m*(.045+((i*37)%10)/10*.05);let a=i*2.4,d=.30+((i*53)%10)/10*.17;return{x:w/2+Math.cos(a)*w*d,y:h/2+Math.sin(a)*h*(d+.03),vx:0,vy:0,r,i,a:i}})};
